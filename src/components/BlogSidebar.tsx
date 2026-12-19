@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Bell, ChevronDown, ChevronUp } from 'lucide-react';
-import { VacancyCategory, VacancyRecord } from '../types/vacancy';
+import { VacancyRecord } from '../types/vacancy';
 import { getPopularTags } from '../utils/tags';
 import { CATEGORY_BLOG_LABELS, sortPostsByDateDesc } from '../utils/blog';
 import { TELEGRAM_CHANNEL_URL, TelegramIcon, WHATSAPP_CHANNEL_URL, WhatsAppIcon } from './SocialJoinStrip';
@@ -17,11 +17,6 @@ interface BlogSidebarProps {
   onOpenNotifyPrompt?: () => void;
 }
 
-const SIDEBAR_CATEGORIES: { id: NavSectionId; label: string; categoryKey: VacancyCategory }[] = [
-  { id: 'news', label: 'Latest News', categoryKey: 'news' },
-  { id: 'yojana', label: 'सरकारी योजना', categoryKey: 'yojana' },
-  { id: 'scholarship', label: 'छात्रवृत्ति', categoryKey: 'scholarship' },
-];
 
 export function BlogSidebar({
   allPosts,
@@ -56,13 +51,6 @@ export function BlogSidebar({
     [sortedPosts, currentPostId]
   );
 
-  const categoryCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const p of activePosts) {
-      map[p.category] = (map[p.category] || 0) + 1;
-    }
-    return map;
-  }, [activePosts]);
 
   const popularTags = useMemo(() => getPopularTags(activePosts, 12), [activePosts]);
 
@@ -235,31 +223,6 @@ export function BlogSidebar({
         </ol>
       </section>
 
-      {/* 4. Blog Categories */}
-      {onSelectCategory && (
-        <section className="bg-white border border-[#E5E0D8] rounded-md p-5 space-y-3">
-          <h3 className="font-display text-base font-bold text-[#1C1917] pb-2.5 border-b border-[#E5E0D8]">
-            Categories
-          </h3>
-          <ul className="divide-y divide-[#EFECE6] text-xs sm:text-sm">
-            {SIDEBAR_CATEGORIES.map((cat) => {
-              const count = categoryCounts[cat.id] || 0;
-              return (
-                <li key={cat.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectCategory(cat.id)}
-                    className="w-full py-2.5 flex items-center justify-between text-[#292524] hover:text-[#1E3A8A] transition-colors cursor-pointer"
-                  >
-                    <span className="font-medium">{cat.label}</span>
-                    <span className="text-xs text-[#57534E] tabular-nums">({count})</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
 
       {/* 5. Popular Topics / Tags */}
       {onSelectTag && popularTags.length > 0 && (

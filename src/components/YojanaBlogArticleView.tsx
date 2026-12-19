@@ -54,11 +54,11 @@ export function YojanaBlogArticleView({
 
   return (
     <div lang="hi" className="bg-[#FAF9F6] border-b border-[#E5E0D8]">
-      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-6 sm:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="w-full px-2 sm:px-3 py-4 sm:py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
           {/* LEFT 8-COL HINDI BLOG ARTICLE */}
-          <main className="lg:col-span-8 min-w-0 space-y-6">
-            <article className="bg-white border border-[#E5E0D8] rounded-md p-5 sm:p-8 space-y-8 text-[17px] text-[#1F2937] leading-[1.78]">
+          <main className="lg:col-span-8 min-w-0 space-y-5">
+            <article className="bg-white border border-[#E5E0D8] rounded-md p-3.5 sm:p-6 space-y-7 text-[17px] text-[#1F2937] leading-[1.78]">
               {/* Unboxed Metadata, Headline & Cover Image */}
               <header className="space-y-4 pb-6 border-b border-[#E5E0D8]">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">

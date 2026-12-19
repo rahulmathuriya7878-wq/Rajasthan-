@@ -50,7 +50,7 @@ export function PolicyPageView({
   };
 
   return (
-    <main className="max-w-[1320px] mx-auto px-2.5 sm:px-4 py-5 sm:py-7">
+    <main className="w-full px-2 sm:px-3 py-4 sm:py-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <button
           type="button"

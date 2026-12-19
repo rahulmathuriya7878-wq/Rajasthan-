@@ -214,8 +214,8 @@ export function AdSenseUnit({ slotId, className = '' }: AdSenseUnitProps) {
     <div
       className={
         adStatus === 'filled'
-          ? `w-full max-w-[1400px] mx-auto px-2 sm:px-4 ${className}`
-          : 'w-full max-w-[1400px] mx-auto px-2 sm:px-4 overflow-hidden'
+          ? `w-full px-2 sm:px-3 ${className}`
+          : 'w-full px-2 sm:px-3 overflow-hidden'
       }
     >
       <div

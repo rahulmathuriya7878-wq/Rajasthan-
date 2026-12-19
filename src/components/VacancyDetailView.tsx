@@ -160,12 +160,12 @@ export function VacancyDetailView({
 
   return (
     <div className="bg-[#FAF9F6] border-b border-[#E5E0D8]">
-      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-6 sm:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="w-full px-2 sm:px-3 py-4 sm:py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
           {/* LEFT 8-COL EDITORIAL ARTICLE COLUMN */}
-          <main className="lg:col-span-8 min-w-0 space-y-6">
+          <main className="lg:col-span-8 min-w-0 space-y-5">
             {/* Editorial Meta, Title & Cover Image */}
-            <header className="bg-white border border-[#E5E0D8] rounded-md p-5 sm:p-7 space-y-4">
+            <header className="bg-white border border-[#E5E0D8] rounded-md p-3.5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
                 <span className="font-semibold text-[#1E3A8A]">{categoryLabel}</span>
                 <span aria-hidden="true">·</span>

@@ -58,7 +58,7 @@ export function LatestUpdateSection({
     <section
       lang="hi"
       aria-label="Latest News, सरकारी योजना एवं छात्रवृत्ति"
-      className="max-w-[1400px] mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5"
+      className="w-full px-2 sm:px-3 py-4 sm:py-5 space-y-4"
     >
       {focus !== 'all' && (
         <div className="bg-white border border-[#E5E0D8] rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-2">
@@ -79,8 +79,8 @@ export function LatestUpdateSection({
       )}
 
       <div
-        className={`grid grid-cols-1 gap-5 items-stretch ${
-          focus === 'all' ? 'lg:grid-cols-3' : 'max-w-[900px] mx-auto'
+        className={`grid grid-cols-1 gap-4 items-stretch ${
+          focus === 'all' ? 'lg:grid-cols-3' : 'w-full'
         }`}
       >
         {/* Latest News Box */}

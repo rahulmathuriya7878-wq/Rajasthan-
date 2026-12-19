@@ -226,7 +226,7 @@ function toRfc2822(raw: string): string {
 
 function renderSiteHeaderHtml(): string {
   return `<header style="background:#1565C0;color:#fff;">
-  <div style="max-width:1400px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:18px;">
+  <div style="width:100%;box-sizing:border-box;padding:14px 10px;display:flex;align-items:center;gap:14px;">
     <a href="/" style="display:flex;align-items:center;gap:16px;color:#fff;text-decoration:none;">
       <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:999px;background:#fff;color:#1565C0;font-weight:800;font-size:9px;text-align:center;line-height:1.15;border:3px dotted #fff;box-shadow:0 2px 4px rgba(0,0,0,0.2);">Rajasthan<br/>Vacancy</span>
       <span style="display:flex;flex-direction:column;line-height:1.1;">
@@ -237,7 +237,7 @@ function renderSiteHeaderHtml(): string {
   </div>
 </header>
 <nav aria-label="Main Navigation" style="background:#000;color:#fff;">
-  <div style="max-width:1400px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px;">
+  <div style="width:100%;box-sizing:border-box;padding:10px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px;">
     <a href="/" style="color:#fff;text-decoration:none;font-weight:600;">Home</a>
     <a href="/?category=news" style="color:#fff;text-decoration:none;">Latest News</a>
     <a href="/?category=yojana" style="color:#fff;text-decoration:none;">सरकारी योजना</a>
@@ -251,7 +251,7 @@ function renderSiteFooterHtml(): string {
     (p) => `<a href="/${encodeURIComponent(p.id)}/" style="color:#1E3A8A;margin-right:14px;text-decoration:none;">${escapeHtml(p.label)}</a>`
   ).join('');
   return `<footer style="border-top:2px solid #1565C0;padding:24px 16px;margin-top:24px;background:#fff;">
-  <div style="max-width:1400px;margin:0 auto;font-size:14px;color:#44403C;">
+  <div style="width:100%;box-sizing:border-box;font-size:14px;color:#44403C;">
     <p lang="hi" style="margin-bottom:12px;color:#44403C;"><strong>RAJASTHAN VACANCY</strong> एक विश्वसनीय सूचना पोर्टल है। आपको यहां भर्ती परीक्षाओं की लेटेस्ट अपडेट और सरकारी योजना की जानकारी सरल भाषा में उपलब्ध कराई जाती है।</p>
     <div style="margin-bottom:10px;">${policyLinks}</div>
     <p style="font-size:12px;color:#57534E;">© 2026 Rajasthan Vacancy (rajasthanvacancy.online) · All Rights Reserved</p>
@@ -383,7 +383,7 @@ function renderHomeBodyHtml(
     : '';
 
   return `${renderSiteHeaderHtml()}
-<main style="max-width:1400px;margin:0 auto;padding:20px 16px;background:#F8F7F4;">
+<main style="width:100%;box-sizing:border-box;padding:14px 10px;background:#F8F7F4;">
   <h1>${escapeHtml(heading)}</h1>
   <p style="color:#44403C;">${escapeHtml(description)}</p>
   ${includeSections ? sectionCols : `<section style="margin-top:16px;"><ul>${listItems}</ul></section>`}
@@ -602,7 +602,7 @@ function renderVacancyBodyHtml(vacancy: VacancyRecord, related: VacancyRecord[])
   const excerpt = getPostExcerpt(vacancy);
 
   return `${renderSiteHeaderHtml()}
-<main style="max-width:1400px;margin:0 auto;padding:24px 16px;background:#FAF9F6;">
+<main style="width:100%;box-sizing:border-box;padding:16px 10px;background:#FAF9F6;">
   <article style="background:#fff;border:1px solid #E5E0D8;padding:20px;">
     <p style="font-size:12px;color:#57534E;"><strong>${escapeHtml(CATEGORY_BLOG_LABELS[vacancy.category])}</strong> · ${escapeHtml(vacancy.department)}</p>
     <h1>${escapeHtml(vacancy.title)}</h1>

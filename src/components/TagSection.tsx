@@ -30,7 +30,7 @@ export function TagResultsView({
   return (
     <section
       aria-labelledby="tag-archive-heading"
-      className="max-w-[1400px] mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6"
+      className="w-full px-2 sm:px-3 py-4 sm:py-6 space-y-6"
     >
       <div className="bg-white border border-[#E5E0D8] rounded-md p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1.5">

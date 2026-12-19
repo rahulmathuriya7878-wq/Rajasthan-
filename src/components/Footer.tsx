@@ -8,7 +8,7 @@ interface FooterProps {
 export function Footer({ onOpenPolicy }: FooterProps) {
   return (
     <footer className="bg-white border-t-2 border-[#1565C0] mt-6 cv-auto">
-      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-7 space-y-6">
+      <div className="w-full px-2 sm:px-3 py-7 space-y-6">
         {/* Short About Rajasthan Vacancy Block (Above Quick Links) */}
         <div lang="hi" className="pb-6 border-b border-[#E5E0D8] space-y-3">
           <div className="space-y-1.5">

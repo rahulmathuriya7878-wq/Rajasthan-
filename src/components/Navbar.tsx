@@ -135,7 +135,7 @@ export function Navbar({
     <>
       {/* 1. Royal Blue Branded Masthead */}
       <header className="bg-[#1565C0] text-white">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-center sm:justify-start gap-4 sm:gap-6">
+        <div className="w-full px-2 sm:px-3 py-3.5 sm:py-4 flex items-center justify-center sm:justify-start gap-3 sm:gap-5">
           <a
             href="/"
             onClick={(e) => {
@@ -164,7 +164,7 @@ export function Navbar({
           aria-label="Primary navigation"
           className="bg-black text-white border-b border-white/10"
         >
-          <div className="max-w-[1400px] mx-auto px-3 sm:px-6 h-12 sm:h-[52px] flex items-center justify-between gap-3">
+          <div className="w-full px-2 sm:px-3 h-12 sm:h-[52px] flex items-center justify-between gap-2">
             {/* Left: Mobile Menu Button + Desktop Nav Links */}
             <div className="flex items-center gap-1 min-w-0">
               <button
@@ -349,7 +349,7 @@ export function Navbar({
           aria-label="Latest updates ticker"
           className="bg-white border-b border-[#E5E0D8]"
         >
-          <div className="max-w-[1400px] mx-auto px-2.5 sm:px-6 h-12 sm:h-[50px] flex items-center gap-2.5 sm:gap-3">
+          <div className="w-full px-2 sm:px-3 h-12 sm:h-[50px] flex items-center gap-2 sm:gap-3">
             <span className="inline-flex items-center px-3 py-1.5 rounded-md bg-[#AB183D] text-white text-xs sm:text-[13px] font-bold tracking-tight whitespace-nowrap shrink-0">
               Latest Updates
             </span>

@@ -14,8 +14,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/yojana-yuva-sambal.jpg',
       alt: 'मुख्यमंत्री युवा संबल योजना 2026 — राजस्थान के स्नातक युवा पुस्तकालय में पढ़ाई करते हुए',
       caption: 'मुख्यमंत्री युवा संबल योजना 2026 — पात्रता, मासिक भत्ता एवं ऑनलाइन आवेदन गाइड',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -24,8 +24,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/lado-protsahan.jpg',
       alt: 'राजस्थान लाडो प्रोत्साहन योजना 2026 — बालिका शिक्षा एवं ₹1 लाख बचत बॉन्ड योजना',
       caption: 'राजस्थान लाडो प्रोत्साहन योजना 2026 — 7 किश्तों में ₹1,00,000 सहायता का पूरा विवरण',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -34,8 +34,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/kalibai-scooty.jpg',
       alt: 'कालीबाई भील मेधावी छात्रा स्कूटी योजना 2026 — कॉलेज छात्राओं के लिए मुफ्त स्कूटी योजना',
       caption: 'कालीबाई भील मेधावी छात्रा स्कूटी योजना 2026 — मेरिट कटऑफ एवं ऑनलाइन आवेदन प्रक्रिया',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -44,8 +44,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/yojana-palanhar.jpg',
       alt: 'राजस्थान पालनहार योजना 2026 — स्कूल में पढ़ाई करते राजस्थान के छात्र-छात्राएँ',
       caption: 'राजस्थान पालनहार योजना 2026 — बच्चों की शिक्षा और पालन-पोषण हेतु मासिक आर्थिक सहायता',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -54,8 +54,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/uttar-matric-scholarship.jpg',
       alt: 'राजस्थान उत्तर मैट्रिक छात्रवृत्ति 2026-27 — विश्वविद्यालय परिसर में छात्र-छात्राएँ',
       caption: 'राजस्थान उत्तर मैट्रिक छात्रवृत्ति 2026-27 (SJED) — पात्रता, दस्तावेज़ एवं SSO आवेदन',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -64,8 +64,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/cm-higher-education.jpg',
       alt: 'मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति योजना 2026-27 — कॉलेज पुस्तकालय में पढ़ाई करते छात्र',
       caption: 'मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति 2026-27 — ₹5,000 से ₹10,000 वार्षिक सहायता गाइड',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -74,8 +74,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/nmms-school-scholarship.jpg',
       alt: 'NMMS राष्ट्रीय छात्रवृत्ति 2026-27 — सरकारी स्कूल कक्षा में पढ़ाई करते मेधावी विद्यार्थी',
       caption: 'NMMS छात्रवृत्ति 2026-27 — कक्षा 9 से 12 तक ₹12,000 वार्षिक सहायता विवरण',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -84,8 +84,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/devnarayan-scooty-scheme.jpg',
       alt: 'देवनारायण छात्रा स्कूटी एवं छात्रवृत्ति योजना 2026 — कॉलेज छात्राएँ नई स्कूटी के साथ',
       caption: 'देवनारायण छात्रा स्कूटी एवं प्रोत्साहन राशि योजना 2026 — पात्रता एवं ऑनलाइन आवेदन गाइड',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -94,8 +94,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/gramin-samasya-shivir.jpg',
       alt: 'राजस्थान ग्रामीण समस्या समाधान शिविर 2026 — गांव में अधिकारियों के साथ जनसुनवाई शिविर',
       caption: 'ग्रामीण समस्या समाधान शिविर 2026 — तिथियाँ, विभाग एवं मौके पर निस्तारण विवरण',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -104,8 +104,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/rajasthan-pension-hike.jpg',
       alt: 'राजस्थान सामाजिक सुरक्षा पेंशन बढ़ोतरी 2027 — बैंक पासबुक के साथ प्रसन्न वरिष्ठ दंपत्ति',
       caption: 'राजस्थान सामाजिक सुरक्षा पेंशन 2027 — बढ़ी हुई राशि एवं वार्षिक सत्यापन जानकारी',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -114,8 +114,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/railway-group-d-2026.jpg',
       alt: 'रेलवे ग्रुप-D भर्ती 2026 — 35,600 पदों को मंजूरी, राजस्थान से गुजरती भारतीय रेलवे ट्रेन',
       caption: 'रेलवे ग्रुप-D (लेवल-1) भर्ती 2026 — 15 श्रेणियों में कुल 35,600 पद, NWR में 1,354 पद स्वीकृत',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -124,8 +124,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/rajasthan-jobs.jpg',
       alt: 'RPSC EO-RO भर्ती 2026 अपडेट — राजस्थान लोक सेवा आयोग भर्ती समाचार',
       caption: 'RPSC EO-RO भर्ती 2026 — 76 पदों को मंजूरी, योग्यता एवं परीक्षा पैटर्न',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -134,8 +134,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/news-rssb-calendar.jpg',
       alt: 'RSSB CET स्नातक 2026 परीक्षा दिशानिर्देश — राजस्थान कर्मचारी चयन बोर्ड परीक्षा कैलेंडर',
       caption: 'RSSB CET स्नातक 2026 — परीक्षा केंद्र नियम, ड्रेस कोड एवं महत्वपूर्ण निर्देश',
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -144,8 +144,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/uttar-matric-scholarship.jpg',
       alt: `${vacancy.shortTitle} — छात्रवृत्ति पात्रता, राशि एवं ऑनलाइन आवेदन जानकारी`,
       caption: `${vacancy.shortTitle} — आधिकारिक छात्रवृत्ति विवरण एवं महत्वपूर्ण लिंक`,
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -154,8 +154,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/news-rajasthan-bharti.jpg',
       alt: `${vacancy.shortTitle} — राजस्थान भर्ती एवं शिक्षा समाचार अपडेट`,
       caption: `${vacancy.shortTitle} — राजस्थान वैकेंसी ताज़ा समाचार विश्लेषण`,
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -169,8 +169,8 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
       src: '/images/discover/exam-result.jpg',
       alt: `${vacancy.shortTitle} — Rajasthan aspirants checking official exam notification and updates`,
       caption: `${vacancy.shortTitle} — Official Dates, Verification & Important Links`,
-      width: 960,
-      height: 540,
+      width: 480,
+      height: 270,
     };
   }
 
@@ -178,7 +178,7 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     src: '/images/discover/rajasthan-jobs.jpg',
     alt: `${vacancy.shortTitle} — Rajasthan Government recruitment department notification`,
     caption: `${vacancy.shortTitle} — Official Recruitment Notification & Online Application`,
-    width: 960,
-    height: 540,
+    width: 480,
+    height: 270,
   };
 }

@@ -109,6 +109,16 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     };
   }
 
+  if (vacancy.id === 'railway-group-d-35600-posts-2026') {
+    return {
+      src: '/images/discover/railway-group-d-2026.jpg',
+      alt: 'रेलवे ग्रुप-D भर्ती 2026 — 35,600 पदों को मंजूरी, राजस्थान से गुजरती भारतीय रेलवे ट्रेन',
+      caption: 'रेलवे ग्रुप-D (लेवल-1) भर्ती 2026 — 15 श्रेणियों में कुल 35,600 पद, NWR में 1,354 पद स्वीकृत',
+      width: 960,
+      height: 540,
+    };
+  }
+
   if (vacancy.id === 'rpsc-eo-ro-bharti-2026-update') {
     return {
       src: '/images/discover/rajasthan-jobs.jpg',

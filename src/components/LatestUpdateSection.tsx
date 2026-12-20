@@ -85,16 +85,16 @@ export function LatestUpdateSection({
       >
         {/* Latest News Box */}
         {showNews && (
-          <div className="bg-white border-2 border-[#1E3A5F] flex flex-col h-full">
+          <div className="bg-[#E8F3FF] border-2 border-[#1E3A5F] flex flex-col h-full">
             <div className="bg-[#1E3A5F] text-white px-4 py-2.5">
               <h2 className="font-display text-lg sm:text-xl font-bold">
                 Latest News
               </h2>
             </div>
 
-            <ul className="divide-y divide-[#EFECE6] flex-1">
+            <ul className="divide-y divide-[#BFDBFE] flex-1 bg-[#E8F3FF]">
               {visibleNews.map((news) => (
-                <li key={news.id} className="px-4 py-3.5 hover:bg-[#EFF6FF]/60 transition-colors">
+                <li key={news.id} className="px-4 py-3.5 bg-[#E8F3FF] hover:bg-[#D6EAFF] transition-colors">
                   <a
                     href={`/${news.id}/`}
                     onClick={(e) => {
@@ -106,7 +106,7 @@ export function LatestUpdateSection({
                     <div className="text-base sm:text-[17px] font-bold text-[#0000CC] group-hover:text-[#AB183D] group-hover:underline leading-snug">
                       {news.title}
                     </div>
-                    <div className="mt-1 text-xs text-[#57534E] tabular-nums">
+                    <div className="mt-1 text-xs text-[#334155] tabular-nums">
                       {news.department} · {news.postDate}
                     </div>
                   </a>
@@ -115,7 +115,7 @@ export function LatestUpdateSection({
             </ul>
 
             {focus !== 'news' && newsList.length > SECTION_INITIAL_LIMIT && (
-              <div className="px-4 py-2.5 bg-[#FAF8F5] border-t border-[#E5E0D8]">
+              <div className="px-4 py-2.5 bg-[#DBEAFE] border-t border-[#BFDBFE]">
                 <button
                   type="button"
                   onClick={() => setShowAllNews((prev) => !prev)}
@@ -140,16 +140,16 @@ export function LatestUpdateSection({
 
         {/* सरकारी योजना Box */}
         {showYojana && (
-          <div className="bg-white border-2 border-[#14532D] flex flex-col h-full">
+          <div className="bg-[#E8F3FF] border-2 border-[#14532D] flex flex-col h-full">
             <div className="bg-[#14532D] text-white px-4 py-2.5">
               <h2 className="font-display text-lg sm:text-xl font-bold">
                 सरकारी योजना
               </h2>
             </div>
 
-            <ul className="divide-y divide-[#EFECE6] flex-1">
+            <ul className="divide-y divide-[#BFDBFE] flex-1 bg-[#E8F3FF]">
               {visibleYojanas.map((yojana) => (
-                <li key={yojana.id} className="px-4 py-3.5 hover:bg-[#F0FDF4]/60 transition-colors">
+                <li key={yojana.id} className="px-4 py-3.5 bg-[#E8F3FF] hover:bg-[#D6EAFF] transition-colors">
                   <a
                     href={`/${yojana.id}/`}
                     onClick={(e) => {
@@ -161,7 +161,7 @@ export function LatestUpdateSection({
                     <div className="text-lg sm:text-[20px] font-extrabold text-[#1C1917] group-hover:text-[#14532D] group-hover:underline leading-snug">
                       {yojana.shortTitle}
                     </div>
-                    <div className="mt-1 text-xs sm:text-sm text-[#44403C] line-clamp-1">
+                    <div className="mt-1 text-xs sm:text-sm text-[#334155] line-clamp-1">
                       {yojana.blogMeta?.benefitSummary || yojana.totalPosts} · {yojana.lastDate}
                     </div>
                   </a>
@@ -170,7 +170,7 @@ export function LatestUpdateSection({
             </ul>
 
             {focus !== 'yojana' && yojanaList.length > SECTION_INITIAL_LIMIT && (
-              <div className="px-4 py-2.5 bg-[#FAF8F5] border-t border-[#E5E0D8]">
+              <div className="px-4 py-2.5 bg-[#DBEAFE] border-t border-[#BFDBFE]">
                 <button
                   type="button"
                   onClick={() => setShowAllYojana((prev) => !prev)}
@@ -195,16 +195,16 @@ export function LatestUpdateSection({
 
         {/* छात्रवृत्ति (Scholarship) Box */}
         {showScholarship && (
-          <div className="bg-white border-2 border-[#9A3412] flex flex-col h-full">
+          <div className="bg-[#E8F3FF] border-2 border-[#9A3412] flex flex-col h-full">
             <div className="bg-[#9A3412] text-white px-4 py-2.5">
               <h2 className="font-display text-lg sm:text-xl font-bold">
                 छात्रवृत्ति
               </h2>
             </div>
 
-            <ul className="divide-y divide-[#EFECE6] flex-1">
+            <ul className="divide-y divide-[#BFDBFE] flex-1 bg-[#E8F3FF]">
               {visibleScholarships.map((item) => (
-                <li key={item.id} className="px-4 py-3.5 hover:bg-[#FFF7ED]/70 transition-colors">
+                <li key={item.id} className="px-4 py-3.5 bg-[#E8F3FF] hover:bg-[#D6EAFF] transition-colors">
                   <a
                     href={`/${item.id}/`}
                     onClick={(e) => {
@@ -216,7 +216,7 @@ export function LatestUpdateSection({
                     <div className="text-lg sm:text-[20px] font-extrabold text-[#1C1917] group-hover:text-[#9A3412] group-hover:underline leading-snug">
                       {item.shortTitle}
                     </div>
-                    <div className="mt-1 text-xs sm:text-sm text-[#44403C] line-clamp-1">
+                    <div className="mt-1 text-xs sm:text-sm text-[#334155] line-clamp-1">
                       {item.blogMeta?.benefitSummary || item.totalPosts} · {item.lastDate}
                     </div>
                   </a>
@@ -225,7 +225,7 @@ export function LatestUpdateSection({
             </ul>
 
             {focus !== 'scholarship' && scholarshipList.length > SECTION_INITIAL_LIMIT && (
-              <div className="px-4 py-2.5 bg-[#FAF8F5] border-t border-[#E5E0D8]">
+              <div className="px-4 py-2.5 bg-[#DBEAFE] border-t border-[#BFDBFE]">
                 <button
                   type="button"
                   onClick={() => setShowAllScholarship((prev) => !prev)}

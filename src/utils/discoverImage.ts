@@ -119,6 +119,26 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     };
   }
 
+  if (vacancy.id === 'rajasthan-school-winter-vacation-2026') {
+    return {
+      src: '/images/discover/nmms-school-scholarship.jpg',
+      alt: 'राजस्थान स्कूलों में 31 दिसंबर से शीतकालीन अवकाश 2026-27 — 11 दिन बंद रहेंगे स्कूल',
+      caption: 'राजस्थान स्कूल शीतकालीन अवकाश 2026-27 — 31 दिसंबर से 10 जनवरी तक 11 दिन की छुट्टियां',
+      width: 480,
+      height: 270,
+    };
+  }
+
+  if (vacancy.id === 'rajasthan-teacher-eligibility-test-august-2028-update-2026') {
+    return {
+      src: '/images/discover/news-rajasthan-bharti.jpg',
+      alt: 'राजस्थान शिक्षक पात्रता परीक्षा अपडेट — अगस्त 2010 से पहले नियुक्त शिक्षकों को अगस्त 2028 तक पास करनी होगी REET/TET',
+      caption: 'प्रारंभिक शिक्षा निदेशालय बीकानेर आदेश — अगस्त 2028 तक REET/TET अनिवार्य, 4 सदस्यीय समिति गठित',
+      width: 480,
+      height: 270,
+    };
+  }
+
   if (vacancy.id === 'rpsc-eo-ro-bharti-2026-update') {
     return {
       src: '/images/discover/rajasthan-jobs.jpg',

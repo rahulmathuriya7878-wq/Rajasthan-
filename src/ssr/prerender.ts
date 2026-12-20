@@ -350,7 +350,7 @@ function renderHomeBodyHtml(
     .join('');
 
   const sectionCols = includeSections
-    ? `<section style="margin-top:18px;border:1px solid #1E3A5F;padding:14px;background:#fff;">
+    ? `<section style="margin-top:18px;border:1px solid #1E3A5F;padding:14px;background:#E8F3FF;">
         <h2><a href="/?category=news" style="color:#1E3A5F;text-decoration:none;">Latest News</a></h2>
         <ul>${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'news'))
           .slice(0, 10)
@@ -360,7 +360,7 @@ function renderHomeBodyHtml(
           )
           .join('')}</ul>
       </section>
-      <section style="margin-top:18px;border:1px solid #14532D;padding:14px;background:#fff;">
+      <section style="margin-top:18px;border:1px solid #14532D;padding:14px;background:#E8F3FF;">
         <h2><a href="/?category=yojana" style="color:#14532D;text-decoration:none;">सरकारी योजना</a></h2>
         <ul>${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'yojana'))
           .slice(0, 10)
@@ -370,7 +370,7 @@ function renderHomeBodyHtml(
           )
           .join('')}</ul>
       </section>
-      <section style="margin-top:18px;border:1px solid #9A3412;padding:14px;background:#fff;">
+      <section style="margin-top:18px;border:1px solid #9A3412;padding:14px;background:#E8F3FF;">
         <h2><a href="/?category=scholarship" style="color:#9A3412;text-decoration:none;">छात्रवृत्ति</a></h2>
         <ul>${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'scholarship'))
           .slice(0, 10)

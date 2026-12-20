@@ -350,33 +350,33 @@ function renderHomeBodyHtml(
     .join('');
 
   const sectionCols = includeSections
-    ? `<section style="margin-top:18px;border:1px solid #1E3A5F;padding:14px;background:#E8F3FF;">
+    ? `<section style="margin-top:18px;border:1px solid #CBD5E1;border-radius:12px;padding:14px;background:#fff;">
         <h2><a href="/?category=news" style="color:#1E3A5F;text-decoration:none;">Latest News</a></h2>
-        <ul>${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'news'))
+        <ul style="list-style:none;padding:0;margin:8px 0;">${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'news'))
           .slice(0, 10)
           .map(
             (v) =>
-              `<li style="margin:8px 0;"><a href="/${encodeURIComponent(v.id)}/" style="color:#0000CC;font-weight:700;">${escapeHtml(v.title)}</a> <span>(${escapeHtml(v.postDate)})</span></li>`
+              `<li style="margin:10px 0;"><a href="/${encodeURIComponent(v.id)}/" style="color:#0B63CE;font-weight:500;text-decoration:none;">${escapeHtml(v.title)}</a></li>`
           )
           .join('')}</ul>
       </section>
-      <section style="margin-top:18px;border:1px solid #14532D;padding:14px;background:#E8F3FF;">
+      <section style="margin-top:18px;border:1px solid #CBD5E1;border-radius:12px;padding:14px;background:#fff;">
         <h2><a href="/?category=yojana" style="color:#14532D;text-decoration:none;">सरकारी योजना</a></h2>
-        <ul>${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'yojana'))
+        <ul style="list-style:none;padding:0;margin:8px 0;">${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'yojana'))
           .slice(0, 10)
           .map(
             (v) =>
-              `<li style="margin:8px 0;"><a href="/${encodeURIComponent(v.id)}/" style="font-size:18px;font-weight:700;color:#14532D;">${escapeHtml(v.shortTitle)}</a> — ${escapeHtml(v.lastDate)}</li>`
+              `<li style="margin:10px 0;"><a href="/${encodeURIComponent(v.id)}/" style="color:#0B63CE;font-weight:500;text-decoration:none;">${escapeHtml(v.shortTitle)}</a></li>`
           )
           .join('')}</ul>
       </section>
-      <section style="margin-top:18px;border:1px solid #9A3412;padding:14px;background:#E8F3FF;">
+      <section style="margin-top:18px;border:1px solid #CBD5E1;border-radius:12px;padding:14px;background:#fff;">
         <h2><a href="/?category=scholarship" style="color:#9A3412;text-decoration:none;">छात्रवृत्ति</a></h2>
-        <ul>${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'scholarship'))
+        <ul style="list-style:none;padding:0;margin:8px 0;">${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'scholarship'))
           .slice(0, 10)
           .map(
             (v) =>
-              `<li style="margin:8px 0;"><a href="/${encodeURIComponent(v.id)}/" style="font-size:18px;font-weight:700;color:#9A3412;">${escapeHtml(v.shortTitle)}</a> — ${escapeHtml(v.lastDate)}</li>`
+              `<li style="margin:10px 0;"><a href="/${encodeURIComponent(v.id)}/" style="color:#0B63CE;font-weight:500;text-decoration:none;">${escapeHtml(v.shortTitle)}</a></li>`
           )
           .join('')}</ul>
       </section>`

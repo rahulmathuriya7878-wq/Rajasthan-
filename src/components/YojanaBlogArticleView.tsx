@@ -3,7 +3,7 @@ import { VacancyRecord } from '../types/vacancy';
 import { getVacancyTags } from '../utils/tags';
 import { getVacancyFaqs } from '../utils/faqs';
 import { getRelatedPostsForArticle } from '../utils/relatedPosts';
-import { getPostExcerpt } from '../utils/blog';
+import { getPostExcerpt, getVisibleImportantLinks } from '../utils/blog';
 import { AdSenseUnit } from './AdSenseUnit';
 import { EditorialCoverImage } from './EditorialCoverImage';
 import { BlogSidebar } from './BlogSidebar';
@@ -339,7 +339,7 @@ export function YojanaBlogArticleView({
                           </tr>
                         ))}
 
-                        {article.importantLinks.map((link) => (
+                        {getVisibleImportantLinks(article).map((link) => (
                           <tr key={link.label} className="bg-white">
                             <th className="py-3 px-4 bg-[#FAF8F5] font-semibold text-[#1C1917] border-r border-[#E5E0D8] align-middle">
                               {link.label}

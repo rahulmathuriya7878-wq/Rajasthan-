@@ -9,6 +9,8 @@ import { getVacancyFaqs } from '../utils/faqs';
 import {
   CATEGORY_BLOG_LABELS,
   getPostExcerpt,
+  getVisibleImportantLinks,
+  isPostImageExpired,
   sortPostsByDateDesc,
 } from '../utils/blog';
 
@@ -421,7 +423,7 @@ function renderVacancyBodyHtml(vacancy: VacancyRecord, related: VacancyRecord[])
     )
     .join('');
   const howList = vacancy.howToApply.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
-  const linksRows = vacancy.importantLinks
+  const linksRows = getVisibleImportantLinks(vacancy)
     .map(
       (l) =>
         `<tr><td>${escapeHtml(l.label)}</td><td><a href="${escapeHtml(l.url)}" rel="nofollow noopener noreferrer">${escapeHtml(l.actionLabel)}</a></td></tr>`
@@ -598,8 +600,15 @@ function renderVacancyBodyHtml(vacancy: VacancyRecord, related: VacancyRecord[])
             ? 'Important Admission &amp; Portal Links'
             : 'Important Links';
 
+  const hideImage = isPostImageExpired(vacancy);
   const img = getDiscoverImage(vacancy);
   const excerpt = getPostExcerpt(vacancy);
+  const coverFigureHtml = hideImage
+    ? ''
+    : `<figure style="margin:16px 0;">
+      <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" width="${img.width}" height="${img.height}" style="max-width:100%;height:auto;" />
+      <figcaption style="font-size:12px;color:#57534E;">${escapeHtml(img.caption)}</figcaption>
+    </figure>`;
 
   return `${renderSiteHeaderHtml()}
 <main style="width:100%;box-sizing:border-box;padding:16px 10px;background:#FAF9F6;">
@@ -607,10 +616,7 @@ function renderVacancyBodyHtml(vacancy: VacancyRecord, related: VacancyRecord[])
     <p style="font-size:12px;color:#57534E;"><strong>${escapeHtml(CATEGORY_BLOG_LABELS[vacancy.category])}</strong> · ${escapeHtml(vacancy.department)}</p>
     <h1>${escapeHtml(vacancy.title)}</h1>
     <p>${escapeHtml(excerpt)}</p>
-    <figure style="margin:16px 0;">
-      <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" width="${img.width}" height="${img.height}" style="max-width:100%;height:auto;" />
-      <figcaption style="font-size:12px;color:#57534E;">${escapeHtml(img.caption)}</figcaption>
-    </figure>
+    ${coverFigureHtml}
     <table><tbody>
       <tr><th>${isResult ? 'Name of Result' : 'Name of Post'}</th><td>${escapeHtml(vacancy.title)}</td></tr>
       <tr><th>Post Date / Update</th><td>${escapeHtml(vacancy.postDate)}</td></tr>

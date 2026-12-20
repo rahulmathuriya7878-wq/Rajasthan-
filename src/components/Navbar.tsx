@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Bell, BellRing, Menu, Pause, Play, Search, X } from 'lucide-react';
 import { VacancyCategory, VacancyRecord } from '../types/vacancy';
 import { NotifyStatus } from './NotificationPrompt';
-import { CATEGORY_BLOG_LABELS } from '../utils/blog';
+import { CATEGORY_BLOG_LABELS, sortPostsByDateDesc } from '../utils/blog';
 
 export type NavSectionId = VacancyCategory | 'all' | 'vibhag' | 'latest-update';
 
@@ -109,8 +109,10 @@ export function Navbar({
 
   const activePosts = useMemo(
     () =>
-      vacancies.filter(
-        (v) => v.category === 'news' || v.category === 'yojana' || v.category === 'scholarship'
+      sortPostsByDateDesc(
+        vacancies.filter(
+          (v) => v.category === 'news' || v.category === 'yojana' || v.category === 'scholarship'
+        )
       ),
     [vacancies]
   );

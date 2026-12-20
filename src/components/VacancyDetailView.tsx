@@ -5,6 +5,7 @@ import { getVacancyFaqs } from '../utils/faqs';
 import {
   CATEGORY_BLOG_LABELS,
   getPostExcerpt,
+  getVisibleImportantLinks,
 } from '../utils/blog';
 import { AdSenseUnit } from './AdSenseUnit';
 import { EditorialCoverImage } from './EditorialCoverImage';
@@ -1027,7 +1028,7 @@ export function VacancyDetailView({
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[440px] border-collapse bg-[#FEFCE8] text-sm">
                     <tbody className="divide-y divide-[#E5E0D8]">
-                      {vacancy.importantLinks.map((link) => (
+                      {getVisibleImportantLinks(vacancy).map((link) => (
                         <tr key={link.label}>
                           <td className="w-1/2 py-3 px-4 border-r border-[#E5E0D8] text-center font-semibold text-[#1C1917]">
                             {link.label}

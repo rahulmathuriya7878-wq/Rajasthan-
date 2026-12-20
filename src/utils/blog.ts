@@ -59,6 +59,30 @@ export function getPostTimestampMs(raw: string): number {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
+export const POST_IMAGE_MAX_AGE_DAYS = 60;
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+export function isPostImageExpired(
+  item: VacancyRecord,
+  nowMs: number = Date.now()
+): boolean {
+  const ts = getPostTimestampMs(item.postDate);
+  if (!ts) return false;
+  return nowMs - ts > POST_IMAGE_MAX_AGE_DAYS * MS_PER_DAY;
+}
+
+export function isImageAssetUrl(url: string): boolean {
+  return /\.(jpe?g|png|webp|avif|gif)$/i.test(url.split('?')[0].trim());
+}
+
+export function getVisibleImportantLinks(
+  item: VacancyRecord,
+  nowMs: number = Date.now()
+): VacancyRecord['importantLinks'] {
+  if (!isPostImageExpired(item, nowMs)) return item.importantLinks;
+  return item.importantLinks.filter((link) => !isImageAssetUrl(link.url));
+}
+
 export function sortPostsByDateDesc(items: VacancyRecord[]): VacancyRecord[] {
   return [...items]
     .map((item, index) => ({

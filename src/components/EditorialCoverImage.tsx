@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BookOpen } from 'lucide-react';
 import { VacancyRecord } from '../types/vacancy';
 import { getDiscoverImage } from '../utils/discoverImage';
+import { isPostImageExpired } from '../utils/blog';
 
 interface EditorialCoverImageProps {
   vacancy: VacancyRecord;
@@ -19,6 +20,11 @@ export function EditorialCoverImage({
   priority = false,
 }: EditorialCoverImageProps) {
   const [failed, setFailed] = useState(false);
+
+  if (isPostImageExpired(vacancy)) {
+    return null;
+  }
+
   const info = getDiscoverImage(vacancy);
 
   return (

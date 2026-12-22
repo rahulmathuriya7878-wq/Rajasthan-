@@ -17,4 +17,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://rajasthanvacancy.online/sitemap_index.xml
-Sitemap: https://rajasthanvacancy.online/sitemap.xml

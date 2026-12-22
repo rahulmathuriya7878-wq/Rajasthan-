@@ -96,6 +96,29 @@ async function render404(env, url) {
   );
 }
 
+const INDEXNOW_KEY_PATH = '/8f4c2a9e7b1d4f60a3c5e9b2d7f148a0.txt';
+
+function escapeAttr(val) {
+  return val
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function rewriteCanonical(html, canonicalUrl) {
+  return html.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`
+  );
+}
+
+function setCanonicalHeader(headers, canonicalUrl, isMirrorHost) {
+  if (!isMirrorHost) {
+    headers.set('Link', `<${canonicalUrl}>; rel="canonical"`);
+  }
+}
+
 function applyHostRobots(html, headers, isMirrorHost) {
   if (!isMirrorHost) {
     return html;
@@ -196,7 +219,7 @@ export default {
       }
     }
 
-    // 4. Serve /ads.txt reliably with text/plain headers
+    // 4. Serve /ads.txt and IndexNow key reliably with text/plain headers
     if (url.pathname === '/ads.txt') {
       const assetRes = await env.ASSETS.fetch(request);
       const body = assetRes.ok ? await assetRes.text() : ADS_TXT_LINE;
@@ -207,6 +230,16 @@ export default {
           'X-Robots-Tag': isMirrorHost ? 'noindex, nofollow' : 'all',
           'Cache-Control': 'public, max-age=3600',
           'Access-Control-Allow-Origin': '*',
+        },
+      });
+    }
+
+    if (url.pathname === INDEXNOW_KEY_PATH) {
+      return new Response('8f4c2a9e7b1d4f60a3c5e9b2d7f148a0\n', {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=86400',
         },
       });
     }
@@ -235,9 +268,11 @@ export default {
       if (category && VALID_CANONICAL_CATEGORIES.has(category) && hasOnlyCategoryParam) {
         const catRes = await fetchAsset(env, url.origin, `/_ssr/category-${category}.html`);
         if (catRes.ok) {
+          const canonicalUrl = `${DEFAULT_ORIGIN}/?category=${encodeURIComponent(category)}`;
           const headers = new Headers(catRes.headers);
           headers.set('Content-Type', 'text/html; charset=utf-8');
           headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
+          setCanonicalHeader(headers, canonicalUrl, isMirrorHost);
           const html = applyHostRobots(await catRes.text(), headers, isMirrorHost);
           return new Response(html, { status: 200, headers });
         }
@@ -250,13 +285,15 @@ export default {
       const headers = new Headers(homeRes.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
 
-      // Prevent search/tag/vibhag/unknown query URLs from causing duplicate canonical errors
+      // Prevent search/tag/unknown query URLs from causing duplicate canonical or mixed noindex signals
       const hasQuery = Array.from(url.searchParams.keys()).length > 0;
       if (hasQuery) {
-        html = injectNoindexFollow(html);
+        const selfQueryUrl = `${DEFAULT_ORIGIN}/${url.search}`;
+        html = rewriteCanonical(injectNoindexFollow(html), selfQueryUrl);
         headers.set('X-Robots-Tag', 'noindex, follow');
       } else {
         headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
+        setCanonicalHeader(headers, `${DEFAULT_ORIGIN}/`, isMirrorHost);
       }
 
       html = applyHostRobots(html, headers, isMirrorHost);
@@ -279,9 +316,11 @@ export default {
           return Response.redirect(`${redirectOrigin}/${slug}/`, 301);
         }
 
+        const canonicalUrl = `${DEFAULT_ORIGIN}/${slug}/`;
         const headers = new Headers(pageRes.headers);
         headers.set('Content-Type', 'text/html; charset=utf-8');
         headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
+        setCanonicalHeader(headers, canonicalUrl, isMirrorHost);
         const html = applyHostRobots(await pageRes.text(), headers, isMirrorHost);
         return new Response(html, { status: 200, headers });
       }

@@ -222,6 +222,12 @@ function toIsoDateTimeUtc(raw: string): string {
   return new Date(parsePostTimestampUtcMs(raw)).toISOString().replace(/\.\d{3}Z$/, 'Z');
 }
 
+function toIsoDateTimeIst(raw: string): string {
+  const ms = parsePostTimestampUtcMs(raw);
+  const ist = new Date(ms + 5.5 * 60 * 60 * 1000);
+  return `${ist.toISOString().slice(0, 19)}+05:30`;
+}
+
 function toRfc2822(raw: string): string {
   return new Date(parsePostTimestampUtcMs(raw)).toUTCString();
 }
@@ -344,10 +350,14 @@ function renderHomeBodyHtml(
       (v) => v.category === 'news' || v.category === 'yojana' || v.category === 'scholarship'
     )
   );
-  const listItems = activeItems
+  const categoryCards = activeItems
     .map(
       (v) =>
-        `<li style="margin:6px 0;"><a href="/${encodeURIComponent(v.id)}/" style="color:#0000CC;">${escapeHtml(v.title)}</a> <span>(${escapeHtml(v.lastDate)})</span></li>`
+        `<article style="margin:14px 0;padding:14px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;">
+          <p style="font-size:12px;color:#57534E;margin:0 0 6px;">${escapeHtml(CATEGORY_BLOG_LABELS[v.category])} · ${escapeHtml(v.department)} · ${escapeHtml(v.postDate)}</p>
+          <h2 style="font-size:18px;margin:0 0 6px;"><a href="/${encodeURIComponent(v.id)}/" style="color:#0B63CE;text-decoration:none;">${escapeHtml(v.title)}</a></h2>
+          <p style="font-size:14px;color:#44403C;margin:0;">${escapeHtml(getPostExcerpt(v))}</p>
+        </article>`
     )
     .join('');
 
@@ -382,13 +392,19 @@ function renderHomeBodyHtml(
           )
           .join('')}</ul>
       </section>`
-    : '';
+    : `<nav aria-label="Category Switcher" style="margin:12px 0;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/" style="color:#0B63CE;">Home</a>
+        <a href="/?category=news" style="color:#0B63CE;">Latest News</a>
+        <a href="/?category=yojana" style="color:#0B63CE;">सरकारी योजना</a>
+        <a href="/?category=scholarship" style="color:#0B63CE;">छात्रवृत्ति</a>
+      </nav>
+      <section style="margin-top:16px;">${categoryCards}</section>`;
 
   return `${renderSiteHeaderHtml()}
 <main style="width:100%;box-sizing:border-box;padding:14px 10px;background:#F8F7F4;">
   <h1>${escapeHtml(heading)}</h1>
   <p style="color:#44403C;">${escapeHtml(description)}</p>
-  ${includeSections ? sectionCols : `<section style="margin-top:16px;"><ul>${listItems}</ul></section>`}
+  ${includeSections ? sectionCols : categoryCards ? sectionCols : `<p>No updates found.</p>`}
 </main>
 ${renderSiteFooterHtml()}`;
 }
@@ -525,12 +541,23 @@ function renderVacancyBodyHtml(vacancy: VacancyRecord, related: VacancyRecord[])
   const blogSection = vacancy.blogMeta
     ? `<section>
         ${vacancy.blogMeta.introParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        <table><tbody>
+          <tr><th>विभाग</th><td>${escapeHtml(vacancy.blogMeta.departmentHindi)}</td></tr>
+          <tr><th>पात्र लाभार्थी</th><td>${escapeHtml(vacancy.blogMeta.beneficiaryHindi)}</td></tr>
+          <tr><th>लाभ सारांश</th><td>${escapeHtml(vacancy.blogMeta.benefitSummary)}</td></tr>
+          <tr><th>आवेदन माध्यम</th><td>${escapeHtml(vacancy.blogMeta.applyModeHindi)}</td></tr>
+          <tr><th>वर्तमान स्थिति</th><td>${escapeHtml(vacancy.blogMeta.statusHindi)}</td></tr>
+        </tbody></table>
+        <h2>मुख्य लाभ एवं सहायता राशि</h2>
         <ul>${vacancy.blogMeta.keyBenefits.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+        <h2>पात्रता की प्रमुख शर्तें</h2>
         <ul>${vacancy.blogMeta.eligibilityHindi.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
+        <h2>आवश्यक दस्तावेज</h2>
         <ul>${vacancy.blogMeta.documentsRequired.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
       </section>`
     : vacancy.newsMeta
       ? `<section>
+          <h2>प्रमुख बिंदु (Highlights)</h2>
           <ul>${vacancy.newsMeta.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
           ${vacancy.newsMeta.sections
             .map(
@@ -538,6 +565,7 @@ function renderVacancyBodyHtml(vacancy: VacancyRecord, related: VacancyRecord[])
                 `<h2>${escapeHtml(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}`
             )
             .join('')}
+          ${vacancy.newsMeta.keyTakeaway ? `<p><strong>मुख्य निष्कर्ष:</strong> ${escapeHtml(vacancy.newsMeta.keyTakeaway)}</p>` : ''}
         </section>`
       : '';
 
@@ -713,7 +741,7 @@ export async function prerenderDist(outDir: string): Promise<void> {
   });
   await fs.writeFile(templatePath, homeHtml, 'utf8');
 
-  // 2. Pre-render active news & yojana posts (dist/<slug>/index.html)
+  // 2. Pre-render active news, yojana & scholarship posts (dist/<slug>/index.html)
   for (const vacancy of sortedByDate) {
     const slugDir = path.join(outDir, vacancy.id);
     await fs.mkdir(slugDir, { recursive: true });
@@ -721,17 +749,28 @@ export async function prerenderDist(outDir: string): Promise<void> {
     const title = `${vacancy.shortTitle} (${vacancy.totalPosts}) | ${SITE_NAME}`;
     const description = clampDescription(vacancy.shortInfo);
     const tags = getVacancyTags(vacancy);
+    const hideImage = isPostImageExpired(vacancy);
     const img = getDiscoverImage(vacancy);
-    const ogImageUrl = `${DEFAULT_ORIGIN}${img.src}`;
+    const ogImageUrl = hideImage
+      ? `${DEFAULT_ORIGIN}${DEFAULT_OG_IMAGE_PATH}`
+      : `${DEFAULT_ORIGIN}${img.src}`;
+    const ogImageAlt = hideImage ? DEFAULT_TITLE : img.alt;
     const datePosted = toIsoDate(vacancy.postDate) || '2026-12-09';
+    const datePublishedIso = toIsoDateTimeIst(vacancy.postDate);
     const validThrough = toIsoDate(vacancy.lastDate);
     const isHindi =
       vacancy.category === 'yojana' ||
       vacancy.category === 'news' ||
       vacancy.category === 'scholarship';
-    const related = sortedByDate.filter(
+    const sameCategory = sortedByDate.filter(
       (v) => v.id !== vacancy.id && v.category === vacancy.category
-    ).slice(0, 4);
+    );
+    const crossCategory = sortedByDate.filter(
+      (v) => v.id !== vacancy.id && v.category !== vacancy.category
+    );
+    const related = [...sameCategory.slice(0, 4), ...crossCategory.slice(0, 3)];
+    const categoryName = CATEGORY_BLOG_LABELS[vacancy.category] || 'Updates';
+    const categoryUrl = `${DEFAULT_ORIGIN}/?category=${encodeURIComponent(vacancy.category)}`;
 
     const primaryEntity =
       vacancy.category === 'jobs'
@@ -749,18 +788,22 @@ export async function prerenderDist(outDir: string): Promise<void> {
             },
           }
         : {
-            '@type': 'NewsArticle',
+            '@type': vacancy.category === 'yojana' || vacancy.category === 'scholarship' ? 'Article' : 'NewsArticle',
             headline: vacancy.title,
             description,
+            url: canonicalUrl,
+            inLanguage: isHindi ? 'hi-IN' : 'en-IN',
+            isAccessibleForFree: true,
             keywords: tags.join(', '),
             mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
-            image: [{ '@type': 'ImageObject', url: ogImageUrl, width: img.width, height: img.height }],
-            datePublished: `${datePosted}T00:00:00+05:30`,
-            dateModified: `${datePosted}T00:00:00+05:30`,
-            author: { '@type': 'Organization', name: SITE_NAME },
+            image: [{ '@type': 'ImageObject', url: ogImageUrl, width: hideImage ? 768 : img.width, height: hideImage ? 432 : img.height }],
+            datePublished: datePublishedIso,
+            dateModified: datePublishedIso,
+            author: { '@type': 'Organization', name: SITE_NAME, url: `${DEFAULT_ORIGIN}/` },
             publisher: {
               '@type': 'Organization',
               name: SITE_NAME,
+              url: `${DEFAULT_ORIGIN}/`,
               logo: { '@type': 'ImageObject', url: `${DEFAULT_ORIGIN}${DEFAULT_OG_IMAGE_PATH}` },
             },
           };
@@ -777,8 +820,8 @@ export async function prerenderDist(outDir: string): Promise<void> {
       ogType: 'article',
       ogLocale: isHindi ? 'hi_IN' : 'en_IN',
       ogImageUrl,
-      ogImageAlt: img.alt,
-      articleMetaHtml: `<meta property="article:published_time" content="${datePosted}T00:00:00+05:30" />`,
+      ogImageAlt,
+      articleMetaHtml: `<meta property="article:published_time" content="${datePublishedIso}" />\n    <meta property="article:modified_time" content="${datePublishedIso}" />\n    <meta property="article:section" content="${escapeHtml(categoryName)}" />`,
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -790,15 +833,8 @@ export async function prerenderDist(outDir: string): Promise<void> {
               {
                 '@type': 'ListItem',
                 position: 2,
-                name:
-                  vacancy.category === 'yojana' || vacancy.category === 'news'
-                    ? 'Latest News'
-                    : CATEGORY_SEO[vacancy.category].heading,
-                item: `${DEFAULT_ORIGIN}/?category=${
-                  vacancy.category === 'yojana' || vacancy.category === 'news'
-                    ? 'latest-update'
-                    : vacancy.category
-                }`,
+                name: categoryName,
+                item: categoryUrl,
               },
               { '@type': 'ListItem', position: 3, name: vacancy.shortTitle, item: canonicalUrl },
             ],
@@ -819,17 +855,73 @@ export async function prerenderDist(outDir: string): Promise<void> {
     await fs.writeFile(path.join(slugDir, 'index.html'), pageHtml, 'utf8');
   }
 
-  // 3. Pre-render policy pages (dist/<policyId>/index.html)
+  // 3. Pre-render full-content policy pages (dist/<policyId>/index.html)
+  const policySections: Record<PolicyPageId, string> = {
+    'privacy-policy': `
+      <p>At <strong>Rajasthan Vacancy</strong>, accessible from https://rajasthanvacancy.online/, one of our main priorities is the privacy of our visitors. This Privacy Policy explains what information is collected and how we use it.</p>
+      <h2>1. Google DoubleClick DART Cookie &amp; AdSense</h2>
+      <p>Google is a third-party vendor on our site and uses DART cookies to serve ads based upon visits to this portal and other websites. Users may opt out of personalized advertising via Google Ads Settings or www.aboutads.info.</p>
+      <h2>2. Log Files &amp; Analytics</h2>
+      <p>Rajasthan Vacancy follows standard log file procedures recording browser type, ISP, timestamps, and referring/exit pages solely for trend analysis and portal performance optimization.</p>
+      <h2>3. GDPR &amp; CCPA Data Protection Rights</h2>
+      <p>Users have the right to request access, correction, or erasure of personal data under GDPR and CCPA. We never sell personal user data.</p>
+      <h2>4. Children&apos;s Information (COPPA Compliance)</h2>
+      <p>We do not knowingly collect Personal Identifiable Information from children under 13. Contact support@rajasthanvacancy.online for immediate removal requests.</p>`,
+    disclaimer: `
+      <p><strong>Rajasthan Vacancy</strong> is an independent informational portal and is not affiliated with, endorsed by, or an official website of the Government of Rajasthan, RPSC, RSSB, Rajasthan Police, or Rajasthan High Court.</p>
+      <h2>1. Accuracy of Information</h2>
+      <p>All recruitment notifications, exam dates, admit card updates, results, and sarkari yojana details are compiled from official circulars and public employment portals for quick student reference.</p>
+      <h2>2. Mandatory Official Verification</h2>
+      <p>Candidates are advised to verify dates, eligibility criteria, category reservations, and fees on official portals such as rpsc.rajasthan.gov.in, rssb.rajasthan.gov.in, and sso.rajasthan.gov.in before applying.</p>
+      <h2>3. External Links</h2>
+      <p>Our portal contains outbound links to official government websites for user convenience and transparency.</p>`,
+    terms: `
+      <p>By accessing <strong>Rajasthan Vacancy</strong> (rajasthanvacancy.online), you agree to comply with these Terms &amp; Conditions.</p>
+      <h2>1. Acceptable Use</h2>
+      <p>Use this portal strictly for lawful, personal, and educational career-reference purposes without automated scraping or abusive traffic.</p>
+      <h2>2. Intellectual Property</h2>
+      <p>Original editorial summaries, structured guides, and portal layouts belong to Rajasthan Vacancy. Official government circulars belong to their respective authorities.</p>
+      <h2>3. Limitation of Liability</h2>
+      <p>Rajasthan Vacancy is not liable for direct or incidental loss arising from external deadline revisions or official website downtime.</p>`,
+    'about-us': `
+      <p><strong>Rajasthan Vacancy</strong> is a dedicated education, recruitment news, sarkari yojana, and scholarship portal helping aspirants across Rajasthan access verified information in simple Hindi and English.</p>
+      <h2>What We Publish</h2>
+      <ul>
+        <li><strong>Latest News:</strong> Exam calendar updates, RSSB &amp; RPSC recruitment news, school holiday notices, and admission announcements.</li>
+        <li><strong>सरकारी योजना:</strong> Complete eligibility, benefits, required documents, and application steps for Rajasthan and Central Government welfare schemes.</li>
+        <li><strong>छात्रवृत्ति (Scholarships):</strong> Detailed guides for Uttar Matric SJED, CM Higher Education, NMMS, and Scooty scholarships.</li>
+      </ul>
+      <h2>Editorial Verification Standard</h2>
+      <p>Every article cites official notifications, important dates, and verified government portal links.</p>`,
+    'contact-us': `
+      <p>For notification corrections, DMCA requests, privacy inquiries, or editorial support regarding Rajasthan Vacancy, contact our desk below.</p>
+      <h2>Editorial &amp; Compliance Contact</h2>
+      <ul>
+        <li><strong>Email:</strong> support@rajasthanvacancy.online</li>
+        <li><strong>Editorial Desk:</strong> Jaipur, Rajasthan (302001)</li>
+        <li><strong>Response Window:</strong> 24–48 business hours</li>
+      </ul>`,
+    dmca: `
+      <p><strong>Rajasthan Vacancy</strong> respects intellectual property rights and complies with the Digital Millennium Copyright Act (DMCA) and Indian Copyright Act.</p>
+      <h2>Public Notices vs. Original Editorial Content</h2>
+      <p>Official government circulars and recruitment notices are summarized strictly for public informational purposes with direct attribution to official government portals.</p>
+      <h2>Filing a Takedown Notice</h2>
+      <p>Send valid copyright takedown requests with exact page URL and proof of ownership to <strong>support@rajasthanvacancy.online</strong>. Verified notices are processed within 48 hours.</p>`,
+  };
+
   for (const policy of POLICY_NAV_ITEMS) {
     const pDir = path.join(outDir, policy.id);
     await fs.mkdir(pDir, { recursive: true });
     const meta = POLICY_SEO[policy.id];
     const canonicalUrl = `${DEFAULT_ORIGIN}/${encodeURIComponent(policy.id)}/`;
     const bodyHtml = `${renderSiteHeaderHtml()}
-<main style="max-width:960px;margin:0 auto;padding:20px 16px;">
-  <h1>${escapeHtml(meta.heading)} — ${SITE_NAME}</h1>
-  <p>${escapeHtml(meta.summary)}</p>
-  <p><a href="/">Back to Rajasthan Vacancy Home</a></p>
+<main style="max-width:960px;margin:0 auto;padding:20px 16px;background:#fff;">
+  <article>
+    <h1>${escapeHtml(meta.heading)} — ${SITE_NAME}</h1>
+    <p>${escapeHtml(meta.summary)}</p>
+    ${policySections[policy.id]}
+    <p style="margin-top:20px;"><a href="/" style="color:#0B63CE;">Back to Rajasthan Vacancy Home</a></p>
+  </article>
 </main>
 ${renderSiteFooterHtml()}`;
 
@@ -911,42 +1003,54 @@ ${renderSiteFooterHtml()}`,
   await fs.writeFile(path.join(outDir, '404.html'), notFoundHtml, 'utf8');
 
   // 6. Generate accurate sitemaps and RSS directly into dist/
-  const latestDate = toIsoDate(sortedByDate[0]?.postDate || '') || '2026-12-16';
+  const latestPost = sortedByDate[0];
+  const latestDate = toIsoDate(latestPost?.postDate || '') || '2026-12-21';
+  const latestDateTimeUtc = toIsoDateTimeUtc(latestPost?.postDate || 'December 21, 2026 08:00 AM');
   const canonicalCategories = ['news', 'yojana', 'scholarship'];
 
   const postSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sortedByDate
   .map((v) => {
-    const lastmod = toIsoDate(v.postDate) || latestDate;
+    const lastmod = toIsoDateTimeUtc(v.postDate);
+    const hideImage = isPostImageExpired(v);
+    const img = getDiscoverImage(v);
+    const imageBlock = hideImage
+      ? ''
+      : `\n    <image:image>
+      <image:loc>${DEFAULT_ORIGIN}${escapeXml(img.src)}</image:loc>
+      <image:title>${escapeXml(v.shortTitle)}</image:title>
+    </image:image>`;
     return `  <url>
     <loc>${DEFAULT_ORIGIN}/${escapeXml(encodeURIComponent(v.id))}/</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <priority>0.9</priority>${imageBlock}
   </url>`;
   })
   .join('\n')}
 </urlset>
 `;
 
-  const newsItems = sortedByDate.slice(0, 12);
+  // Google News sitemap strictly contains news posts (last 48h preferred, latest 5 news posts fallback so never empty)
+  const newsOnly = sortedByDate.filter((v) => v.category === 'news');
+  const cutoffMs = Date.now() - 48 * 60 * 60 * 1000;
+  const freshNews = newsOnly.filter((v) => parsePostTimestampUtcMs(v.postDate) >= cutoffMs);
+  const newsItems = (freshNews.length > 0 ? freshNews : newsOnly.slice(0, 5)).slice(0, 10);
+
   const newsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 ${newsItems
   .map((v) => {
-    const lang =
-      v.category === 'yojana' || v.category === 'news' || v.category === 'scholarship'
-        ? 'hi'
-        : 'en';
-    const pubDate = toIsoDateTimeUtc(v.postDate);
+    const pubDate = toIsoDateTimeIst(v.postDate);
     return `  <url>
     <loc>${DEFAULT_ORIGIN}/${escapeXml(encodeURIComponent(v.id))}/</loc>
     <news:news>
       <news:publication>
         <news:name>Rajasthan Vacancy</news:name>
-        <news:language>${lang}</news:language>
+        <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>${pubDate}</news:publication_date>
       <news:title>${escapeXml(v.title)}</news:title>
@@ -961,7 +1065,7 @@ ${newsItems
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${DEFAULT_ORIGIN}/</loc>
-    <lastmod>${latestDate}</lastmod>
+    <lastmod>${latestDateTimeUtc}</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -969,7 +1073,7 @@ ${canonicalCategories
   .map(
     (cat) => `  <url>
     <loc>${DEFAULT_ORIGIN}/?category=${escapeXml(cat)}</loc>
-    <lastmod>${latestDate}</lastmod>
+    <lastmod>${latestDateTimeUtc}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>`
@@ -986,19 +1090,24 @@ ${POLICY_NAV_ITEMS.map(
 </urlset>
 `;
 
+  const latestNewsPost = newsItems[0];
+  const latestNewsTimeUtc = latestNewsPost
+    ? toIsoDateTimeUtc(latestNewsPost.postDate)
+    : latestDateTimeUtc;
+
   const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>${DEFAULT_ORIGIN}/post-sitemap.xml</loc>
-    <lastmod>${latestDate}</lastmod>
+    <lastmod>${latestDateTimeUtc}</lastmod>
   </sitemap>
   <sitemap>
     <loc>${DEFAULT_ORIGIN}/news-sitemap.xml</loc>
-    <lastmod>${latestDate}</lastmod>
+    <lastmod>${latestNewsTimeUtc}</lastmod>
   </sitemap>
   <sitemap>
     <loc>${DEFAULT_ORIGIN}/sitemap.xml</loc>
-    <lastmod>${latestDate}</lastmod>
+    <lastmod>${latestDateTimeUtc}</lastmod>
   </sitemap>
 </sitemapindex>
 `;
@@ -1006,11 +1115,11 @@ ${POLICY_NAV_ITEMS.map(
   const rssXml = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Rajasthan Vacancy — Latest Sarkari Jobs, Admit Card &amp; Results</title>
+    <title>Rajasthan Vacancy — Latest News, Sarkari Yojana &amp; Scholarship</title>
     <link>${DEFAULT_ORIGIN}/</link>
     <description>${escapeXml(DEFAULT_DESCRIPTION)}</description>
-    <language>en-IN</language>
-    <lastBuildDate>${toRfc2822(sortedByDate[0]?.postDate || '')}</lastBuildDate>
+    <language>hi-IN</language>
+    <lastBuildDate>${toRfc2822(latestPost?.postDate || '')}</lastBuildDate>
     <atom:link href="${DEFAULT_ORIGIN}/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
 ${sortedByDate.slice(0, 15)

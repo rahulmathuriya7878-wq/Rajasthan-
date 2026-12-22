@@ -3,6 +3,7 @@ import { PolicyPageId } from '../types/policy';
 import { getVacancyTags, matchesVacancyTag } from './tags';
 import { getVacancyFaqs } from './faqs';
 import { getDiscoverImage } from './discoverImage';
+import { CATEGORY_BLOG_LABELS, getPostTimestampMs, isPostImageExpired } from './blog';
 
 const SITE_NAME = 'Rajasthan Vacancy';
 const DEFAULT_TITLE = 'Rajasthan Vacancy 2026 – Govt Jobs, Admit Card, Result';
@@ -360,6 +361,13 @@ export function applyHomeSeo(
   });
 }
 
+function toIsoDateTimeIst(raw: string): string {
+  const ms = getPostTimestampMs(raw);
+  if (!ms) return '2026-12-09T00:00:00+05:30';
+  const ist = new Date(ms + 5.5 * 60 * 60 * 1000);
+  return `${ist.toISOString().slice(0, 19)}+05:30`;
+}
+
 export function applyVacancySeo(vacancy: VacancyRecord) {
   const origin = getSiteOrigin();
   const homeUrl = `${origin}/`;
@@ -367,22 +375,25 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
   const title = `${vacancy.shortTitle} (${vacancy.totalPosts}) | ${SITE_NAME}`;
   const description = clampDescription(vacancy.shortInfo);
   const postTags = getVacancyTags(vacancy);
+  const hideImage = isPostImageExpired(vacancy);
   const discoverImage = getDiscoverImage(vacancy);
-  const socialImageUrl = `${origin}${discoverImage.src}`;
+  const socialImageUrl = hideImage
+    ? `${origin}${DEFAULT_OG_IMAGE_PATH}`
+    : `${origin}${discoverImage.src}`;
+  const socialImageAlt = hideImage ? DEFAULT_OG_IMAGE_ALT : discoverImage.alt;
+  const socialImageWidth = hideImage ? 768 : discoverImage.width;
+  const socialImageHeight = hideImage ? 432 : discoverImage.height;
   const datePosted = toIsoDate(vacancy.postDate) || '2026-12-09';
+  const datePublishedIso = toIsoDateTimeIst(vacancy.postDate);
   const validThrough = toIsoDate(vacancy.lastDate);
-  const rawCategoryName = CATEGORY_SEO[vacancy.category]?.title.split('–')[0].trim() || 'Updates';
-  const breadcrumbCategory =
-    vacancy.category === 'yojana' || vacancy.category === 'news'
-      ? 'latest-update'
-      : vacancy.category;
-  const categoryName = breadcrumbCategory === 'latest-update' ? 'Latest News' : rawCategoryName;
-
-  setDocumentLangAndLocale(
+  const categoryName = CATEGORY_BLOG_LABELS[vacancy.category] || 'Updates';
+  const categoryUrl = `${origin}/?category=${encodeURIComponent(vacancy.category)}`;
+  const isHindi =
     vacancy.category === 'yojana' ||
-      vacancy.category === 'news' ||
-      vacancy.category === 'scholarship'
-  );
+    vacancy.category === 'news' ||
+    vacancy.category === 'scholarship';
+
+  setDocumentLangAndLocale(isHindi);
   document.title = title;
   setMetaTag('name', 'description', description);
   setMetaTag('name', 'keywords', postTags.join(', '));
@@ -392,18 +403,13 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
   setMetaTag('property', 'og:description', description);
   setMetaTag('property', 'og:url', canonicalUrl);
   setMetaTag('property', 'og:site_name', SITE_NAME);
-  setMetaTag('property', 'article:published_time', `${datePosted}T00:00:00+05:30`);
-  setMetaTag('property', 'article:modified_time', `${datePosted}T00:00:00+05:30`);
+  setMetaTag('property', 'article:published_time', datePublishedIso);
+  setMetaTag('property', 'article:modified_time', datePublishedIso);
   setMetaTag('property', 'article:section', categoryName);
   setMetaTag('property', 'article:tag', postTags.slice(0, 6).join(', '));
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
-  applySocialImageMeta(
-    socialImageUrl,
-    discoverImage.alt,
-    discoverImage.width,
-    discoverImage.height
-  );
+  applySocialImageMeta(socialImageUrl, socialImageAlt, socialImageWidth, socialImageHeight);
   setCanonical(canonicalUrl);
 
   const faqs = getVacancyFaqs(vacancy);
@@ -431,9 +437,12 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
           },
         }
       : {
-          '@type': 'NewsArticle',
+          '@type': vacancy.category === 'yojana' || vacancy.category === 'scholarship' ? 'Article' : 'NewsArticle',
           headline: vacancy.title,
           description,
+          url: canonicalUrl,
+          inLanguage: isHindi ? 'hi-IN' : 'en-IN',
+          isAccessibleForFree: true,
           keywords: postTags.join(', '),
           mainEntityOfPage: {
             '@type': 'WebPage',
@@ -443,19 +452,21 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
             {
               '@type': 'ImageObject',
               url: socialImageUrl,
-              width: discoverImage.width,
-              height: discoverImage.height,
+              width: socialImageWidth,
+              height: socialImageHeight,
             },
           ],
-          datePublished: `${datePosted}T00:00:00+05:30`,
-          dateModified: `${datePosted}T00:00:00+05:30`,
+          datePublished: datePublishedIso,
+          dateModified: datePublishedIso,
           author: {
             '@type': 'Organization',
             name: SITE_NAME,
+            url: homeUrl,
           },
           publisher: {
             '@type': 'Organization',
             name: SITE_NAME,
+            url: homeUrl,
             logo: {
               '@type': 'ImageObject',
               url: `${origin}${DEFAULT_OG_IMAGE_PATH}`,
@@ -475,7 +486,7 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
             '@type': 'ListItem',
             position: 2,
             name: categoryName,
-            item: `${origin}/?category=${breadcrumbCategory}`,
+            item: categoryUrl,
           },
           { '@type': 'ListItem', position: 3, name: vacancy.shortTitle, item: canonicalUrl },
         ],

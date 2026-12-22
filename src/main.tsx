@@ -36,12 +36,16 @@ function normalizeLegacyUrl() {
     }
   }
 
-  const category = params.get('category')?.trim();
-  if (category === 'yojana' || category === 'news') {
-    window.history.replaceState(null, '', '/?category=latest-update');
+  const category = params.get('category')?.trim().toLowerCase();
+  if (category === 'latest-update') {
+    window.history.replaceState(null, '', '/?category=news');
     return;
   }
-  if (category === 'all' || (params.has('category') && !category)) {
+  if (
+    category === 'all' ||
+    (category && !['news', 'yojana', 'scholarship'].includes(category)) ||
+    (params.has('category') && !category)
+  ) {
     window.history.replaceState(null, '', '/');
     return;
   }

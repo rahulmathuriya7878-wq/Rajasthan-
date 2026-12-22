@@ -169,6 +169,16 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     };
   }
 
+  if (vacancy.id === 'rpsc-ras-pre-result-scorecard-2026') {
+    return {
+      src: '/images/discover/exam-result.jpg',
+      alt: 'RPSC RAS प्रीलिम्स रिजल्ट और स्कोरकार्ड 2026 — परिणाम देखते राजस्थान के अभ्यर्थी',
+      caption: 'RPSC RAS परीक्षा रिजल्ट व स्कोरकार्ड 2026 — रोल नंबर से अंक जांचने का सीधा लिंक व प्रक्रिया',
+      width: 768,
+      height: 432,
+    };
+  }
+
   if (vacancy.category === 'scholarship') {
     return {
       src: '/images/discover/uttar-matric-scholarship.jpg',
@@ -208,7 +218,7 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     src: '/images/discover/rajasthan-jobs.jpg',
     alt: `${vacancy.shortTitle} — Rajasthan Government recruitment department notification`,
     caption: `${vacancy.shortTitle} — Official Recruitment Notification & Online Application`,
-    width: 480,
-    height: 270,
+    width: 768,
+    height: 432,
   };
 }

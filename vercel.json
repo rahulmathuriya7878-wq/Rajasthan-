@@ -23,43 +23,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "vacancy",
-          "value": "(?<slug>[a-zA-Z0-9-]+)"
-        }
-      ],
-      "destination": "/:slug/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "page",
-          "value": "(?<page>[a-zA-Z0-9-]+)"
-        }
-      ],
-      "destination": "/:page/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "category",
-          "value": "latest-update"
-        }
-      ],
-      "destination": "/?category=news",
-      "permanent": true
-    }
   ]
 }

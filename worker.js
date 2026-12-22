@@ -9,16 +9,6 @@ const VALID_CANONICAL_CATEGORIES = new Set([
   'scholarship',
 ]);
 
-const LEGACY_REDIRECT_CATEGORIES = new Set([
-  'latest-update',
-  'jobs',
-  'result',
-  'admit-card',
-  'answer-key',
-  'syllabus',
-  'admission',
-]);
-
 const TRACKING_PARAMS = [
   'fbclid',
   'gclid',
@@ -100,8 +90,6 @@ const INDEXNOW_KEY_PATH = '/8f4c2a9e7b1d4f60a3c5e9b2d7f148a0.txt';
 
 const ALLOWED_ROOT_QUERY_KEYS = new Set([
   'category',
-  'vacancy',
-  'page',
   ...TRACKING_PARAMS,
 ]);
 
@@ -155,24 +143,11 @@ export default {
     const rawHost = url.hostname.toLowerCase();
     const isMirrorHost = rawHost !== PRODUCTION_HOST && rawHost !== 'localhost' && rawHost !== '127.0.0.1';
 
-    // 1. Canonicalize www. and http:// -> https://rajasthanvacancy.online with HTTP 301
-    if (isReadMethod) {
-      if (rawHost === `www.${PRODUCTION_HOST}` || (rawHost === PRODUCTION_HOST && url.protocol === 'http:')) {
-        return Response.redirect(`${DEFAULT_ORIGIN}${url.pathname}${url.search}`, 301);
-      }
-    }
-
-    const redirectOrigin = rawHost === PRODUCTION_HOST ? DEFAULT_ORIGIN : url.origin;
-
-    // 2. Block direct crawling of internal SSR fragments or error templates
-    if (url.pathname.startsWith('/_ssr/') || url.pathname === '/404.html') {
-      return render404(env, url);
-    }
+    // 1. Immediately return HTTP 410 Gone for unwanted or dead query URLs across all hosts (?policy=, ?link=, ?tag=, dead ?vacancy=/?page=)
     if (url.pathname === '/410.html') {
       return render410(env, url);
     }
 
-    // 2.5 Immediately return HTTP 410 Gone for unwanted query-parameter URLs (?link=, ?tag=, ?q=, etc.)
     const queryKeys = Array.from(url.searchParams.keys());
     const hasHardRemovedQuery = queryKeys.some((rawKey) => {
       const key = rawKey.toLowerCase();
@@ -185,7 +160,28 @@ export default {
       return render410(env, url);
     }
 
-    // 3. Handle GET/HEAD redirects & URL normalization
+    if (url.pathname === '/' && url.searchParams.has('category')) {
+      const catParam = url.searchParams.get('category')?.trim().toLowerCase();
+      if (!catParam || !VALID_CANONICAL_CATEGORIES.has(catParam)) {
+        return render410(env, url);
+      }
+    }
+
+    // 2. Canonicalize www. and http:// -> https://rajasthanvacancy.online with HTTP 301
+    if (isReadMethod) {
+      if (rawHost === `www.${PRODUCTION_HOST}` || (rawHost === PRODUCTION_HOST && url.protocol === 'http:')) {
+        return Response.redirect(`${DEFAULT_ORIGIN}${url.pathname}${url.search}`, 301);
+      }
+    }
+
+    const redirectOrigin = rawHost === PRODUCTION_HOST ? DEFAULT_ORIGIN : url.origin;
+
+    // 3. Block direct crawling of internal SSR fragments or /404.html
+    if (url.pathname.startsWith('/_ssr/') || url.pathname === '/404.html') {
+      return render404(env, url);
+    }
+
+    // 4. Handle GET/HEAD redirects & URL normalization
     if (isReadMethod) {
       // Collapse duplicate slashes in path
       if (url.pathname.includes('//')) {
@@ -207,30 +203,6 @@ export default {
       // /ads.txt/ -> /ads.txt
       if (url.pathname === '/ads.txt/') {
         return Response.redirect(`${redirectOrigin}/ads.txt`, 301);
-      }
-
-      // Legacy ?vacancy=slug, ?page=slug, and merged ?category=yojana|news|all
-      if (url.pathname === '/') {
-        const vacancy = url.searchParams.get('vacancy')?.trim();
-        if (vacancy && SAFE_SLUG_RE.test(vacancy)) {
-          return Response.redirect(`${redirectOrigin}/${encodeURIComponent(vacancy.toLowerCase())}/`, 301);
-        }
-        const page = url.searchParams.get('page')?.trim();
-        if (page && SAFE_SLUG_RE.test(page)) {
-          return Response.redirect(`${redirectOrigin}/${encodeURIComponent(page.toLowerCase())}/`, 301);
-        }
-
-        const catParam = url.searchParams.get('category')?.trim().toLowerCase();
-        if (catParam === 'latest-update') {
-          return Response.redirect(`${redirectOrigin}/?category=news`, 301);
-        }
-        if (
-          catParam === 'all' ||
-          (catParam && LEGACY_REDIRECT_CATEGORIES.has(catParam)) ||
-          (url.searchParams.has('category') && !catParam)
-        ) {
-          return Response.redirect(`${redirectOrigin}/`, 301);
-        }
       }
 
       // Strip tracking query parameters cleanly via 301
@@ -326,7 +298,7 @@ export default {
       return new Response(html, { status: 200, headers });
     }
 
-    // 7. Clean post/policy routes (enforce lowercase, trailing slash 301, strip query params, true 404)
+    // 7. Clean post/policy routes (enforce lowercase, trailing slash 301, 410 Gone for removed posts/tools)
     const hasExtension = /\.[a-z0-9]+$/i.test(url.pathname);
     if (!hasExtension) {
       const rawSlug = url.pathname.replace(/^\/+|\/+$/g, '');
@@ -334,6 +306,9 @@ export default {
       if (SAFE_SLUG_RE.test(slug)) {
         const pageRes = await fetchAsset(env, url.origin, `/${slug}/index.html`);
         if (!pageRes.ok) {
+          if (slug.includes('-')) {
+            return render410(env, url);
+          }
           return render404(env, url);
         }
 

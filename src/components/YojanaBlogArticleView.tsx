@@ -397,18 +397,14 @@ export function YojanaBlogArticleView({
                     <span>टैग्स :</span>
                   </span>
                   {articleTags.map((tag) => (
-                    <a
+                    <button
                       key={tag}
-                      href={`/?tag=${encodeURIComponent(tag)}`}
-                      rel="nofollow"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onSelectTag?.(tag);
-                      }}
+                      type="button"
+                      onClick={() => onSelectTag?.(tag)}
                       className={`text-[#44403C] ${accentHoverTextClass} hover:underline font-medium whitespace-nowrap cursor-pointer`}
                     >
                       #{tag}
-                    </a>
+                    </button>
                   ))}
                 </div>
               </section>

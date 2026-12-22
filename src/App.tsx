@@ -89,19 +89,6 @@ function readInitialSection(): NavSectionId {
 }
 
 function readInitialTag(): string | null {
-  if (typeof window === 'undefined') return null;
-  const params = new URLSearchParams(window.location.search);
-  const queryTag = params.get('tag')?.trim();
-  if (queryTag) return queryTag;
-  const hash = window.location.hash;
-  if (hash.startsWith('#tag=')) {
-    try {
-      const decoded = decodeURIComponent(hash.slice('#tag='.length)).trim();
-      return decoded || null;
-    } catch {
-      return null;
-    }
-  }
   return null;
 }
 
@@ -223,7 +210,9 @@ export default function App() {
     setRoute({ kind: 'home' });
     setActiveSection('all');
     setActiveTag(clean);
-    window.history.pushState(null, '', `/?tag=${encodeURIComponent(clean)}`);
+    if (window.location.pathname !== '/' || window.location.search !== '') {
+      window.history.pushState(null, '', '/');
+    }
     window.scrollTo(0, 0);
   };
 

@@ -251,13 +251,10 @@ export function applyHomeSeo(
   const normalizedSection =
     activeSection === 'latest-update' ? 'news' : activeSection;
   const isVibhagView = !trimmedTag && (normalizedSection === 'vibhag' || activeDepartment !== 'all');
-  const canonicalUrl = trimmedTag
-    ? `${origin}/?tag=${encodeURIComponent(trimmedTag)}`
-    : isVibhagView
+  const canonicalUrl =
+    trimmedTag || isVibhagView || normalizedSection === 'all'
       ? homeUrl
-      : normalizedSection === 'all'
-        ? homeUrl
-        : `${origin}/?category=${encodeURIComponent(normalizedSection)}`;
+      : `${origin}/?category=${encodeURIComponent(normalizedSection)}`;
 
   const meta = trimmedTag
     ? {
@@ -330,11 +327,6 @@ export function applyHomeSeo(
         '@type': 'WebSite',
         name: SITE_NAME,
         url: homeUrl,
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${origin}/?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
-        },
       },
       {
         '@type': 'Organization',

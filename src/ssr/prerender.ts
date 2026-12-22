@@ -713,11 +713,6 @@ export async function prerenderDist(outDir: string): Promise<void> {
           '@type': 'WebSite',
           name: SITE_NAME,
           url: `${DEFAULT_ORIGIN}/`,
-          potentialAction: {
-            '@type': 'SearchAction',
-            target: `${DEFAULT_ORIGIN}/?q={search_term_string}`,
-            'query-input': 'required name=search_term_string',
-          },
         },
         {
           '@type': 'Organization',
@@ -979,7 +974,7 @@ ${renderSiteFooterHtml()}`;
     await fs.writeFile(path.join(ssrDir, `category-${cat}.html`), catHtml, 'utf8');
   }
 
-  // 5. Write true 404 page (dist/404.html) with noindex
+  // 5. Write true 404 and 410 Gone pages (dist/404.html, dist/410.html) with noindex
   const notFoundHtml = buildHeadReplacedHtml(templateHtml, {
     lang: 'en',
     title: `Page Not Found (404) | ${SITE_NAME}`,
@@ -1000,7 +995,34 @@ ${renderSiteFooterHtml()}`;
 </main>
 ${renderSiteFooterHtml()}`,
   });
-  await fs.writeFile(path.join(outDir, '404.html'), notFoundHtml, 'utf8');
+
+  const goneHtml = buildHeadReplacedHtml(templateHtml, {
+    lang: 'hi',
+    title: `410 Gone – URL Removed | ${SITE_NAME}`,
+    description: 'यह URL स्थायी रूप से हटा दिया गया है।',
+    keywords: SITE_NAME,
+    robots: 'noindex, nofollow',
+    canonicalUrl: `${DEFAULT_ORIGIN}/`,
+    ogType: 'website',
+    ogLocale: 'hi_IN',
+    ogImageUrl: `${DEFAULT_ORIGIN}${DEFAULT_OG_IMAGE_PATH}`,
+    ogImageAlt: SITE_NAME,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: '410 Gone' },
+    bodyHtml: `${renderSiteHeaderHtml()}
+<main style="max-width:760px;margin:0 auto;padding:48px 16px;text-align:center;">
+  <div style="background:#fff;border:1px solid #E5E0D8;border-radius:12px;padding:32px 20px;">
+    <h1 style="margin:0 0 12px;color:#1C1917;">410 – यह लिंक स्थायी रूप से हटा दिया गया है</h1>
+    <p style="color:#44403C;margin:0 0 20px;">आप जिस क्वेरी लिंक की तलाश कर रहे हैं वह अब उपलब्ध नहीं है। कृपया नवीनतम समाचार, सरकारी योजना व छात्रवृत्ति के लिए मुख्य पोर्टल पर जाएं।</p>
+    <p style="margin:0;"><a href="/" style="display:inline-block;background:#1565C0;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700;">Rajasthan Vacancy Home पर जाएं</a></p>
+  </div>
+</main>
+${renderSiteFooterHtml()}`,
+  });
+
+  await Promise.all([
+    fs.writeFile(path.join(outDir, '404.html'), notFoundHtml, 'utf8'),
+    fs.writeFile(path.join(outDir, '410.html'), goneHtml, 'utf8'),
+  ]);
 
   // 6. Generate accurate sitemaps and RSS directly into dist/
   const latestPost = sortedByDate[0];

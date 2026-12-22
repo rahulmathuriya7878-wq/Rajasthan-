@@ -232,18 +232,14 @@ export function BlogSidebar({
           </h3>
           <div className="flex flex-wrap gap-x-3 gap-y-2 text-xs sm:text-[13px]">
             {popularTags.map(({ tag, count }) => (
-              <a
+              <button
                 key={tag}
-                href={`/?tag=${encodeURIComponent(tag)}`}
-                rel="nofollow"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSelectTag(tag);
-                }}
+                type="button"
+                onClick={() => onSelectTag(tag)}
                 className="text-[#44403C] hover:text-[#1E3A8A] hover:underline font-medium whitespace-nowrap cursor-pointer"
               >
                 #{tag} <span className="text-[#57534E] tabular-nums">({count})</span>
-              </a>
+              </button>
             ))}
           </div>
         </section>

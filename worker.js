@@ -98,6 +98,13 @@ async function render404(env, url) {
 
 const INDEXNOW_KEY_PATH = '/8f4c2a9e7b1d4f60a3c5e9b2d7f148a0.txt';
 
+const ALLOWED_ROOT_QUERY_KEYS = new Set([
+  'category',
+  'vacancy',
+  'page',
+  ...TRACKING_PARAMS,
+]);
+
 function escapeAttr(val) {
   return val
     .replace(/&/g, '&amp;')
@@ -106,17 +113,26 @@ function escapeAttr(val) {
     .replace(/>/g, '&gt;');
 }
 
-function rewriteCanonical(html, canonicalUrl) {
-  return html.replace(
-    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-    `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`
-  );
-}
-
 function setCanonicalHeader(headers, canonicalUrl, isMirrorHost) {
   if (!isMirrorHost) {
     headers.set('Link', `<${canonicalUrl}>; rel="canonical"`);
   }
+}
+
+async function render410(env, url) {
+  const res = await fetchAsset(env, url.origin, '/410.html');
+  const headers = new Headers({
+    'Content-Type': 'text/html; charset=utf-8',
+    'X-Robots-Tag': 'noindex, nofollow',
+    'Cache-Control': 'public, max-age=3600',
+  });
+  if (res.ok) {
+    return new Response(await res.text(), { status: 410, headers });
+  }
+  return new Response(
+    '<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>410 Gone | Rajasthan Vacancy</title></head><body style="font-family:system-ui,sans-serif;background:#F8F7F4;color:#1C1917;padding:48px 16px;text-align:center;"><h1>410 – This URL Has Been Permanently Removed</h1><p>यह लिंक स्थायी रूप से हटा दिया गया है। ताज़ा अपडेट के लिए होमपेज पर जाएं।</p><p><a href="/" style="color:#0B63CE;font-weight:700;">Rajasthan Vacancy Home</a></p></body></html>',
+    { status: 410, headers }
+  );
 }
 
 function applyHostRobots(html, headers, isMirrorHost) {
@@ -148,9 +164,25 @@ export default {
 
     const redirectOrigin = rawHost === PRODUCTION_HOST ? DEFAULT_ORIGIN : url.origin;
 
-    // 2. Block direct crawling of internal SSR fragments or /404.html
+    // 2. Block direct crawling of internal SSR fragments or error templates
     if (url.pathname.startsWith('/_ssr/') || url.pathname === '/404.html') {
       return render404(env, url);
+    }
+    if (url.pathname === '/410.html') {
+      return render410(env, url);
+    }
+
+    // 2.5 Immediately return HTTP 410 Gone for unwanted query-parameter URLs (?link=, ?tag=, ?q=, etc.)
+    const queryKeys = Array.from(url.searchParams.keys());
+    const hasHardRemovedQuery = queryKeys.some((rawKey) => {
+      const key = rawKey.toLowerCase();
+      if (url.pathname === '/') {
+        return !ALLOWED_ROOT_QUERY_KEYS.has(key);
+      }
+      return !TRACKING_PARAMS.includes(key);
+    });
+    if (hasHardRemovedQuery) {
+      return render410(env, url);
     }
 
     // 3. Handle GET/HEAD redirects & URL normalization
@@ -258,7 +290,7 @@ export default {
       return new Response(await res.text(), { status: 200, headers });
     }
 
-    // 6. Homepage & category / filter query handling
+    // 6. Homepage & canonical category handling (any other query rejected as 410)
     if (url.pathname === '/') {
       const category = url.searchParams.get('category')?.trim().toLowerCase();
       const hasOnlyCategoryParam =
@@ -278,25 +310,19 @@ export default {
         }
       }
 
+      if (Array.from(url.searchParams.keys()).length > 0) {
+        return render410(env, url);
+      }
+
       const homeRes = await fetchAsset(env, url.origin, '/index.html');
       if (!homeRes.ok) return render404(env, url);
 
-      let html = await homeRes.text();
       const headers = new Headers(homeRes.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
+      headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
+      setCanonicalHeader(headers, `${DEFAULT_ORIGIN}/`, isMirrorHost);
 
-      // Prevent search/tag/unknown query URLs from causing duplicate canonical or mixed noindex signals
-      const hasQuery = Array.from(url.searchParams.keys()).length > 0;
-      if (hasQuery) {
-        const selfQueryUrl = `${DEFAULT_ORIGIN}/${url.search}`;
-        html = rewriteCanonical(injectNoindexFollow(html), selfQueryUrl);
-        headers.set('X-Robots-Tag', 'noindex, follow');
-      } else {
-        headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
-        setCanonicalHeader(headers, `${DEFAULT_ORIGIN}/`, isMirrorHost);
-      }
-
-      html = applyHostRobots(html, headers, isMirrorHost);
+      const html = applyHostRobots(await homeRes.text(), headers, isMirrorHost);
       return new Response(html, { status: 200, headers });
     }
 
@@ -311,7 +337,7 @@ export default {
           return render404(env, url);
         }
 
-        // Normalize missing trailing slash, uppercase characters, or stray query params with 301
+        // Normalize missing trailing slash or uppercase characters with 301
         if (isReadMethod && (url.pathname !== `/${slug}/` || url.search !== '')) {
           return Response.redirect(`${redirectOrigin}/${slug}/`, 301);
         }

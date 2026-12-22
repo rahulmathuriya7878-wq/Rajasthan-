@@ -856,26 +856,23 @@ ${renderSiteFooterHtml()}`;
     await fs.writeFile(path.join(pDir, 'index.html'), pHtml, 'utf8');
   }
 
-  // 4. Pre-render category pages into dist/_ssr/category-<cat>.html
+  // 4. Pre-render active category pages into dist/_ssr/category-<cat>.html
   const ssrDir = path.join(outDir, '_ssr');
   await fs.mkdir(ssrDir, { recursive: true });
-  for (const cat of Object.keys(CATEGORY_SEO) as VacancyCategory[]) {
+  const activeCategories: VacancyCategory[] = ['news', 'yojana', 'scholarship'];
+  for (const cat of activeCategories) {
     const meta = CATEGORY_SEO[cat];
     const catItems = VACANCIES.filter((v) => v.category === cat);
-    const isMergedNews = cat === 'yojana' || cat === 'news';
-    const canonicalUrl = isMergedNews
-      ? `${DEFAULT_ORIGIN}/?category=latest-update`
-      : `${DEFAULT_ORIGIN}/?category=${encodeURIComponent(cat)}`;
-    const isHindi = isMergedNews || cat === 'scholarship';
+    const canonicalUrl = `${DEFAULT_ORIGIN}/?category=${encodeURIComponent(cat)}`;
     const catHtml = buildHeadReplacedHtml(templateHtml, {
-      lang: isHindi ? 'hi' : 'en',
+      lang: 'hi',
       title: meta.title,
       description: meta.description,
       keywords: `${meta.heading}, Rajasthan Vacancy 2026`,
-      robots: isMergedNews ? 'noindex, follow' : 'index, follow, max-image-preview:large',
+      robots: 'index, follow, max-image-preview:large',
       canonicalUrl,
       ogType: 'website',
-      ogLocale: isHindi ? 'hi_IN' : 'en_IN',
+      ogLocale: 'hi_IN',
       ogImageUrl: `${DEFAULT_ORIGIN}${DEFAULT_OG_IMAGE_PATH}`,
       ogImageAlt: meta.title,
       jsonLd: {
@@ -889,41 +886,6 @@ ${renderSiteFooterHtml()}`;
     });
     await fs.writeFile(path.join(ssrDir, `category-${cat}.html`), catHtml, 'utf8');
   }
-
-  // Merged Latest News (Sarkari Yojana + Bharti News) SSR category page
-  const latestUpdateItems = VACANCIES.filter(
-    (v) => v.category === 'yojana' || v.category === 'news'
-  );
-  const latestUpdateCanonical = `${DEFAULT_ORIGIN}/?category=latest-update`;
-  const latestUpdateTitle = `Latest News 2026 – सरकारी योजना एवं भर्ती अपडेट | ${SITE_NAME}`;
-  const latestUpdateDesc =
-    'सरकारी योजना, भर्ती समाचार और Latest News हिंदी ब्लॉग के रूप में एक ही स्थान पर पढ़ें।';
-  const latestUpdateHtml = buildHeadReplacedHtml(templateHtml, {
-    lang: 'hi',
-    title: latestUpdateTitle,
-    description: latestUpdateDesc,
-    keywords: 'Latest News, सरकारी योजना, राजस्थान भर्ती समाचार, Rajasthan Vacancy 2026',
-    robots: 'index, follow, max-image-preview:large',
-    canonicalUrl: latestUpdateCanonical,
-    ogType: 'website',
-    ogLocale: 'hi_IN',
-    ogImageUrl: `${DEFAULT_ORIGIN}/images/discover/yojana-yuva-sambal.jpg`,
-    ogImageAlt: latestUpdateTitle,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: latestUpdateTitle,
-      description: latestUpdateDesc,
-      url: latestUpdateCanonical,
-    },
-    bodyHtml: renderHomeBodyHtml(
-      'Latest News 2026',
-      latestUpdateDesc,
-      latestUpdateItems,
-      false
-    ),
-  });
-  await fs.writeFile(path.join(ssrDir, 'category-latest-update.html'), latestUpdateHtml, 'utf8');
 
   // 5. Write true 404 page (dist/404.html) with noindex
   const notFoundHtml = buildHeadReplacedHtml(templateHtml, {

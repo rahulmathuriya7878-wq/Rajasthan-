@@ -400,6 +400,7 @@ export function YojanaBlogArticleView({
                     <a
                       key={tag}
                       href={`/?tag=${encodeURIComponent(tag)}`}
+                      rel="nofollow"
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectTag?.(tag);

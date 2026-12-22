@@ -119,6 +119,16 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     };
   }
 
+  if (vacancy.id === 'vmou-kota-admission-january-2027') {
+    return {
+      src: '/images/discover/uttar-matric-scholarship.jpg',
+      alt: 'VMOU कोटा एडमिशन 2027 — विश्वविद्यालय परिसर में अध्ययनरत छात्र-छात्राएँ',
+      caption: 'VMOU कोटा जनवरी 2027 एडमिशन — फ्रेश व प्रमोट फॉर्म, ABC व DEB ID नियम एवं आधिकारिक लिंक',
+      width: 768,
+      height: 432,
+    };
+  }
+
   if (vacancy.id === 'rajasthan-school-winter-vacation-2026') {
     return {
       src: '/images/discover/nmms-school-scholarship.jpg',

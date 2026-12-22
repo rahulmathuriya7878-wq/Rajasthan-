@@ -4,17 +4,20 @@ const PRODUCTION_HOST = 'rajasthanvacancy.online';
 const ADS_TXT_LINE = 'google.com, pub-3176571184961509, DIRECT, f08c47fec0942fa0\n';
 
 const VALID_CANONICAL_CATEGORIES = new Set([
+  'news',
+  'yojana',
+  'scholarship',
+]);
+
+const LEGACY_REDIRECT_CATEGORIES = new Set([
+  'latest-update',
   'jobs',
   'result',
   'admit-card',
   'answer-key',
   'syllabus',
   'admission',
-  'scholarship',
-  'latest-update',
 ]);
-
-const MERGED_NEWS_CATEGORIES = new Set(['yojana', 'news']);
 
 const TRACKING_PARAMS = [
   'fbclid',
@@ -163,10 +166,14 @@ export default {
         }
 
         const catParam = url.searchParams.get('category')?.trim().toLowerCase();
-        if (catParam && MERGED_NEWS_CATEGORIES.has(catParam)) {
-          return Response.redirect(`${redirectOrigin}/?category=latest-update`, 301);
+        if (catParam === 'latest-update') {
+          return Response.redirect(`${redirectOrigin}/?category=news`, 301);
         }
-        if (catParam === 'all' || (url.searchParams.has('category') && !catParam)) {
+        if (
+          catParam === 'all' ||
+          (catParam && LEGACY_REDIRECT_CATEGORIES.has(catParam)) ||
+          (url.searchParams.has('category') && !catParam)
+        ) {
           return Response.redirect(`${redirectOrigin}/`, 301);
         }
       }

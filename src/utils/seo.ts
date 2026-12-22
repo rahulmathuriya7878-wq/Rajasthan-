@@ -119,8 +119,8 @@ function setDocumentLangAndLocale(isHindi: boolean) {
 function applySocialImageMeta(
   imageUrl: string,
   imageAlt: string,
-  width = 960,
-  height = 540
+  width = 768,
+  height = 432
 ) {
   setMetaTag('property', 'og:image', imageUrl);
   setMetaTag('property', 'og:image:width', String(width));
@@ -248,10 +248,11 @@ export function applyHomeSeo(
   const homeUrl = `${origin}/`;
   const trimmedTag = activeTag?.trim();
   const normalizedSection =
-    activeSection === 'yojana' || activeSection === 'news' ? 'latest-update' : activeSection;
+    activeSection === 'latest-update' ? 'news' : activeSection;
   const isVibhagView = !trimmedTag && (normalizedSection === 'vibhag' || activeDepartment !== 'all');
-  const canonicalUrl =
-    trimmedTag || isVibhagView
+  const canonicalUrl = trimmedTag
+    ? `${origin}/?tag=${encodeURIComponent(trimmedTag)}`
+    : isVibhagView
       ? homeUrl
       : normalizedSection === 'all'
         ? homeUrl
@@ -272,15 +273,9 @@ export function applyHomeSeo(
             title: `विभाग अनुसार पोस्ट 2026 | ${SITE_NAME}`,
             description: `Check Rajasthan Govt Jobs, Admit Cards, Results & Sarkari Yojana department-wise (RPSC, RSSB, Police, High Court, Education, Railway) at ${SITE_NAME}.`,
           }
-        : normalizedSection === 'latest-update'
-          ? {
-              title: `Latest News 2026 – सरकारी योजना एवं भर्ती अपडेट | ${SITE_NAME}`,
-              description:
-                'सरकारी योजना, भर्ती समाचार और Latest News हिंदी ब्लॉग के रूप में एक ही स्थान पर पढ़ें।',
-            }
-          : normalizedSection === 'all'
-            ? { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION }
-            : CATEGORY_SEO[normalizedSection];
+        : normalizedSection === 'all'
+          ? { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION }
+          : CATEGORY_SEO[normalizedSection];
 
   const keywords = trimmedTag
     ? `${trimmedTag}, Rajasthan Vacancy 2026, Rajasthan Govt Jobs, RPSC, RSSB, Sarkari Yojana`
@@ -291,17 +286,15 @@ export function applyHomeSeo(
   const isHindiSection =
     !trimmedTag &&
     !isVibhagView &&
-    normalizedSection === 'latest-update';
+    (normalizedSection === 'news' ||
+      normalizedSection === 'yojana' ||
+      normalizedSection === 'scholarship');
   const sectionImagePath =
-    !trimmedTag && normalizedSection === 'latest-update'
+    !trimmedTag && (normalizedSection === 'yojana' || normalizedSection === 'news')
       ? '/images/discover/yojana-yuva-sambal.jpg'
-      : !trimmedTag &&
-            (activeSection === 'result' ||
-              activeSection === 'admit-card' ||
-              activeSection === 'answer-key' ||
-              activeSection === 'admission')
-          ? '/images/discover/exam-result.jpg'
-          : DEFAULT_OG_IMAGE_PATH;
+      : !trimmedTag && normalizedSection === 'scholarship'
+        ? '/images/discover/uttar-matric-scholarship.jpg'
+        : DEFAULT_OG_IMAGE_PATH;
   const socialImageUrl = `${origin}${sectionImagePath}`;
 
   clearArticleMetaTags();
@@ -324,9 +317,7 @@ export function applyHomeSeo(
     ? vacancies.filter((v) => matchesVacancyTag(v, trimmedTag)).slice(0, 12)
     : (normalizedSection === 'all' || normalizedSection === 'vibhag'
         ? vacancies
-        : normalizedSection === 'latest-update'
-          ? vacancies.filter((v) => v.category === 'yojana' || v.category === 'news')
-          : vacancies.filter((v) => v.category === normalizedSection)
+        : vacancies.filter((v) => v.category === normalizedSection)
       )
         .filter((v) => activeDepartment === 'all' || v.department === activeDepartment)
         .slice(0, 12);

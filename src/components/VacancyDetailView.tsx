@@ -1108,6 +1108,7 @@ export function VacancyDetailView({
                     <a
                       key={tag}
                       href={`/?tag=${encodeURIComponent(tag)}`}
+                      rel="nofollow"
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectTag?.(tag);

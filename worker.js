@@ -1,7 +1,7 @@
 const SAFE_SLUG_RE = /^[a-z0-9-]+$/i;
 const DEFAULT_ORIGIN = 'https://rajasthanvacancy.online';
 const PRODUCTION_HOST = 'rajasthanvacancy.online';
-const ADS_TXT_LINE = 'google.com, pub-3176571184961509, DIRECT, f08c47fec0942fa0\n';
+const ADS_TXT_LINE = 'google.com, pub-3685358978707773, DIRECT, f08c47fec0942fa0\n';
 
 const VALID_CANONICAL_CATEGORIES = new Set([
   'news',

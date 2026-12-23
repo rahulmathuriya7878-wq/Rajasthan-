@@ -14,7 +14,7 @@ interface AdSenseUnitProps {
   className?: string;
 }
 
-const DEFAULT_ADSENSE_CLIENT = 'ca-pub-3176571184961509';
+const DEFAULT_ADSENSE_CLIENT = 'ca-pub-3685358978707773';
 
 function getConfiguredClientId(): string {
   const raw = (import.meta.env.VITE_ADSENSE_CLIENT_ID as string | undefined)?.trim() || '';

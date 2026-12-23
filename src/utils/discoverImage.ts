@@ -179,6 +179,16 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     };
   }
 
+  if (vacancy.id === 'rajasthan-diggi-pipeline-subsidy-yojana-2026') {
+    return {
+      src: '/images/discover/rajasthan-diggi-subsidy.jpg',
+      alt: 'राजस्थान खेत डिग्गी व सिंचाई पाइपलाइन अनुदान योजना 2026 — खेत में जल संचयन डिग्गी व फव्वारा सिंचाई पाइपलाइन',
+      caption: 'राजस्थान डिग्गी एवं पाइपलाइन अनुदान योजना 2026 — डिग्गी पर ₹3.40 लाख तक व सिंचाई पाइपलाइन पर सब्सिडी विवरण',
+      width: 1376,
+      height: 768,
+    };
+  }
+
   if (vacancy.category === 'scholarship') {
     return {
       src: '/images/discover/uttar-matric-scholarship.jpg',

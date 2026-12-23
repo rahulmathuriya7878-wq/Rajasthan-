@@ -1115,7 +1115,7 @@ ${canonicalCategories
 ${POLICY_NAV_ITEMS.map(
   (p) => `  <url>
     <loc>${DEFAULT_ORIGIN}/${escapeXml(p.id)}/</loc>
-    <lastmod>${latestDate}</lastmod>
+    <lastmod>${latestDate}T00:00:00Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>`

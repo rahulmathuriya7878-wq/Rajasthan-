@@ -298,7 +298,7 @@ export function NewsBlogArticleView({
 
             {/* Related News Blog Cards */}
             {relatedNews.length > 0 && (
-              <section aria-labelledby="related-news-heading" className="space-y-4">
+              <section aria-labelledby="related-news-heading" className="space-y-4 cv-auto">
                 <h2
                   id="related-news-heading"
                   className="font-display text-lg sm:text-xl font-bold text-[#1C1917] pb-2 border-b border-[#E5E0D8]"

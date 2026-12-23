@@ -24,6 +24,11 @@
   contain-intrinsic-size: auto 420px;
 }
 
+.cv-auto-sm {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
 @keyframes ticker-scroll {
   0% {
     transform: translateX(0);
@@ -37,6 +42,7 @@
   display: inline-flex;
   align-items: center;
   width: max-content;
+  will-change: transform;
   animation: ticker-scroll 110s linear infinite;
 }
 

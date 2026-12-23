@@ -191,7 +191,7 @@ export function BlogSidebar({
       )}
 
       {/* 3. Recent Articles (Editorial Numbered Index) */}
-      <section className="bg-white border border-[#E5E0D8] rounded-md p-5 space-y-3.5">
+      <section className="bg-white border border-[#E5E0D8] rounded-md p-5 space-y-3.5 cv-auto-sm">
         <h3 className="font-display text-base font-bold text-[#1C1917] pb-2.5 border-b border-[#E5E0D8]">
           Recent Articles
         </h3>
@@ -226,7 +226,7 @@ export function BlogSidebar({
 
       {/* 5. Popular Topics / Tags */}
       {onSelectTag && popularTags.length > 0 && (
-        <section className="bg-white border border-[#E5E0D8] rounded-md p-5 space-y-3">
+        <section className="bg-white border border-[#E5E0D8] rounded-md p-5 space-y-3 cv-auto-sm">
           <h3 className="font-display text-base font-bold text-[#1C1917] pb-2.5 border-b border-[#E5E0D8]">
             Popular Topics
           </h3>

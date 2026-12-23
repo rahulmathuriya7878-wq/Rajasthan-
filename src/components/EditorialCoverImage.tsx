@@ -40,6 +40,7 @@ export function EditorialCoverImage({
             height={info.height}
             loading={priority ? 'eager' : 'lazy'}
             decoding={priority ? 'sync' : 'async'}
+            fetchPriority={priority ? 'high' : 'auto'}
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

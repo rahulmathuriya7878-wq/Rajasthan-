@@ -8,8 +8,10 @@ import { AdSenseUnit } from './components/AdSenseUnit';
 import { Footer } from './components/Footer';
 import { applyHomeSeo, applyPolicySeo, applyVacancySeo } from './utils/seo';
 import { VacancyDetailView } from './components/VacancyDetailView';
-import { PolicyPageView } from './components/PolicyPageView';
 
+const PolicyPageView = lazy(() =>
+  import('./components/PolicyPageView').then((m) => ({ default: m.PolicyPageView }))
+);
 const TagResultsView = lazy(() =>
   import('./components/TagSection').then((m) => ({ default: m.TagResultsView }))
 );
@@ -301,11 +303,13 @@ export default function App() {
         </div>
       ) : route.kind === 'policy' ? (
         <div className="flex-1">
-          <PolicyPageView
-            pageId={route.pageId}
-            onSelectPage={openPolicy}
-            onBack={goHome}
-          />
+          <Suspense fallback={null}>
+            <PolicyPageView
+              pageId={route.pageId}
+              onSelectPage={openPolicy}
+              onBack={goHome}
+            />
+          </Suspense>
         </div>
       ) : (
         <main id="top" className="flex-1">

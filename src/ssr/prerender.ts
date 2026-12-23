@@ -280,6 +280,7 @@ function buildHeadReplacedHtml(
     ogLocale: string;
     ogImageUrl: string;
     ogImageAlt: string;
+    preloadImageUrl?: string;
     articleMetaHtml?: string;
     jsonLd: Record<string, unknown>;
     bodyHtml: string;
@@ -321,6 +322,13 @@ function buildHeadReplacedHtml(
   replaceMeta('name', 'twitter:description', opts.description);
   replaceMeta('name', 'twitter:image', opts.ogImageUrl);
   replaceMeta('name', 'twitter:image:alt', opts.ogImageAlt);
+
+  if (opts.preloadImageUrl) {
+    html = html.replace(
+      '</head>',
+      `    <link rel="preload" as="image" href="${escapeHtml(opts.preloadImageUrl)}" fetchpriority="high" />\n  </head>`
+    );
+  }
 
   if (opts.articleMetaHtml) {
     html = html.replace('</head>', `    ${opts.articleMetaHtml}\n  </head>`);
@@ -634,7 +642,7 @@ function renderVacancyBodyHtml(vacancy: VacancyRecord, related: VacancyRecord[])
   const coverFigureHtml = hideImage
     ? ''
     : `<figure style="margin:16px 0;">
-      <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" width="${img.width}" height="${img.height}" style="max-width:100%;height:auto;" />
+      <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" width="${img.width}" height="${img.height}" fetchpriority="high" decoding="sync" style="max-width:100%;height:auto;" />
       <figcaption style="font-size:12px;color:#57534E;">${escapeHtml(img.caption)}</figcaption>
     </figure>`;
 
@@ -712,6 +720,8 @@ export async function prerenderDist(outDir: string): Promise<void> {
         {
           '@type': 'WebSite',
           name: SITE_NAME,
+          alternateName: 'Rajasthan Vacancy Online',
+          inLanguage: ['en-IN', 'hi-IN'],
           url: `${DEFAULT_ORIGIN}/`,
         },
         {
@@ -816,6 +826,7 @@ export async function prerenderDist(outDir: string): Promise<void> {
       ogLocale: isHindi ? 'hi_IN' : 'en_IN',
       ogImageUrl,
       ogImageAlt,
+      preloadImageUrl: hideImage ? undefined : img.src,
       articleMetaHtml: `<meta property="article:published_time" content="${datePublishedIso}" />\n    <meta property="article:modified_time" content="${datePublishedIso}" />\n    <meta property="article:section" content="${escapeHtml(categoryName)}" />`,
       jsonLd: {
         '@context': 'https://schema.org',

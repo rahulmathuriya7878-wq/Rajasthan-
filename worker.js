@@ -253,14 +253,21 @@ export default {
       const res = await env.ASSETS.fetch(request);
       if (!res.ok) return res;
       const headers = new Headers(res.headers);
+      headers.set('X-Content-Type-Options', 'nosniff');
       if (url.pathname.endsWith('.xml')) {
         headers.set('Content-Type', 'application/xml; charset=utf-8');
         headers.set('X-Robots-Tag', isMirrorHost ? 'noindex, nofollow' : 'all');
+        headers.set('Cache-Control', 'public, max-age=900, stale-while-revalidate=3600');
       } else {
         headers.set('Content-Type', 'text/plain; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=3600');
       }
       return new Response(await res.text(), { status: 200, headers });
     }
+
+    const htmlCacheControl = isMirrorHost
+      ? 'no-cache'
+      : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400';
 
     // 6. Homepage & canonical category handling (any other query rejected as 410)
     if (url.pathname === '/') {
@@ -276,6 +283,9 @@ export default {
           const headers = new Headers(catRes.headers);
           headers.set('Content-Type', 'text/html; charset=utf-8');
           headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
+          headers.set('Cache-Control', htmlCacheControl);
+          headers.set('X-Content-Type-Options', 'nosniff');
+          headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
           setCanonicalHeader(headers, canonicalUrl, isMirrorHost);
           const html = applyHostRobots(await catRes.text(), headers, isMirrorHost);
           return new Response(html, { status: 200, headers });
@@ -292,6 +302,9 @@ export default {
       const headers = new Headers(homeRes.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
       headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
+      headers.set('Cache-Control', htmlCacheControl);
+      headers.set('X-Content-Type-Options', 'nosniff');
+      headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
       setCanonicalHeader(headers, `${DEFAULT_ORIGIN}/`, isMirrorHost);
 
       const html = applyHostRobots(await homeRes.text(), headers, isMirrorHost);
@@ -321,6 +334,9 @@ export default {
         const headers = new Headers(pageRes.headers);
         headers.set('Content-Type', 'text/html; charset=utf-8');
         headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
+        headers.set('Cache-Control', htmlCacheControl);
+        headers.set('X-Content-Type-Options', 'nosniff');
+        headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
         setCanonicalHeader(headers, canonicalUrl, isMirrorHost);
         const html = applyHostRobots(await pageRes.text(), headers, isMirrorHost);
         return new Response(html, { status: 200, headers });

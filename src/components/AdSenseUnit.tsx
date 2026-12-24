@@ -225,6 +225,11 @@ export function AdSenseUnit({ slotId, className = '' }: AdSenseUnitProps) {
             : 'w-full'
         }
       >
+        {adStatus === 'filled' && (
+          <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#78716C] mb-1">
+            Advertisement
+          </div>
+        )}
         <ins
           ref={insRef}
           className="adsbygoogle block w-full min-h-0"

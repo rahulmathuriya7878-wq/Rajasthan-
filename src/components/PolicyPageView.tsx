@@ -103,24 +103,42 @@ export function PolicyPageView({
               </div>
 
               <p>
-                At <strong>Rajasthan Vacancy</strong>, accessible from this portal, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that are collected and recorded by Rajasthan Vacancy and how we use it.
+                At <strong>Rajasthan Vacancy</strong>, accessible from <strong>https://rajasthanvacancy.online/</strong>, one of our main priorities is the privacy of our visitors. This Privacy Policy explains what information is collected and recorded by Rajasthan Vacancy, how we use it, and your rights regarding advertising cookies and personal data.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                1. Google DoubleClick DART Cookie &amp; AdSense
+                1. Google AdSense, Cookies &amp; Third-Party Advertising
               </h2>
               <p>
-                Google is a third-party vendor on our site. It uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to this portal and other websites on the internet.
+                We use Google AdSense (Publisher ID: <code>pub-3176571184961509</code>, verified at{' '}
+                <a
+                  href="https://rajasthanvacancy.online/ads.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#1E3A5F] font-medium hover:underline"
+                >
+                  rajasthanvacancy.online/ads.txt
+                </a>
+                ) to display advertisements on our website. Third-party vendors, including Google, use cookies, web beacons, and similar technologies to serve ads based on a user&apos;s prior visits to this website or other websites on the internet.
               </p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
-                  Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.
+                  Google&apos;s use of advertising cookies (including the DoubleClick cookie) enables Google and its partners to serve personalized or non-personalized ads and measure ad effectiveness.
                 </li>
                 <li>
-                  Google&apos;s use of advertising cookies enables it and its partners to serve ads to our users based on their visit to our site and/or other sites on the Internet.
+                  Learn how Google collects and processes data across partner sites:{' '}
+                  <a
+                    href="https://policies.google.com/technologies/partner-sites"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1E3A5F] font-medium hover:underline"
+                  >
+                    How Google uses data when you use our partners&apos; sites or apps
+                  </a>
+                  .
                 </li>
                 <li>
-                  Users may opt out of personalized advertising by visiting{' '}
+                  You may opt out of personalized advertising at any time via{' '}
                   <a
                     href="https://www.google.com/settings/ads"
                     target="_blank"
@@ -128,15 +146,24 @@ export function PolicyPageView({
                     className="text-[#1E3A5F] font-medium hover:underline"
                   >
                     Google Ads Settings
-                  </a>{' '}
-                  or by visiting{' '}
+                  </a>
+                  ,{' '}
                   <a
-                    href="https://www.aboutads.info"
+                    href="https://www.aboutads.info/choices/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#1E3A5F] font-medium hover:underline"
                   >
                     www.aboutads.info
+                  </a>
+                  , or{' '}
+                  <a
+                    href="https://optout.networkadvertising.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1E3A5F] font-medium hover:underline"
+                  >
+                    NAI Opt-Out
                   </a>
                   .
                 </li>
@@ -145,7 +172,7 @@ export function PolicyPageView({
               {/* Ad Personalization Control */}
               <div className="p-4 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg space-y-2.5">
                 <p className="font-semibold text-[#1C1917]">
-                  Your Ad Cookie Preference (GDPR / CCPA Consent)
+                  Your Ad Cookie Preference (Consent Control)
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -177,24 +204,38 @@ export function PolicyPageView({
               </div>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                2. Log Files &amp; Analytics
+                2. Log Files, Analytics &amp; Local Storage
               </h2>
               <p>
-                Rajasthan Vacancy follows a standard procedure of using log files. Information collected includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable and are used solely to analyze trends and administer the site.
+                Rajasthan Vacancy follows standard procedure of using server log files and Google Tag Manager/Analytics to monitor traffic and site speed. Recorded technical data may include IP address, browser type, ISP, date/time stamp, and referring/exit pages. Browser <code>localStorage</code> is used solely to remember your cookie/ad preference and notification alert toggle — you can clear these settings anytime in your browser settings.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                3. GDPR &amp; CCPA Data Protection Rights
+                3. GDPR, CCPA/CPRA &amp; India DPDP Act 2023 Rights
               </h2>
               <p>
-                Under GDPR and CCPA regulations, users have the right to request access to personal data, request correction or erasure of data, restrict or object to processing, and opt out of the sale or sharing of personal data. We do not sell personal user data.
+                Under the EU/UK GDPR, California CCPA/CPRA, and India&apos;s Digital Personal Data Protection (DPDP) Act 2023, visitors have the right to know what data is processed, request access, correction, or deletion of personal information, withdraw consent for personalized advertising, and opt out of data sharing. <strong>Rajasthan Vacancy never sells your personal data.</strong>
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                4. Children&apos;s Information (COPPA Compliance)
+                4. Third-Party Privacy Policies
               </h2>
               <p>
-                Rajasthan Vacancy does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you believe your child provided such information on our website, please contact us immediately via our Contact Us page so we can promptly remove it.
+                Rajasthan Vacancy&apos;s Privacy Policy does not apply to other advertisers or external government websites linked from our articles. Please consult the respective privacy policies of third-party ad servers or portals for detailed practices and opt-out instructions.
+              </p>
+
+              <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
+                5. Children&apos;s Information (COPPA Compliance)
+              </h2>
+              <p>
+                Rajasthan Vacancy does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you believe your child provided personal information through our portal, contact <strong>support@rajasthanvacancy.online</strong> immediately so we can promptly remove it.
+              </p>
+
+              <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
+                6. Consent &amp; Policy Updates
+              </h2>
+              <p>
+                By using our website, you consent to this Privacy Policy and agree to its terms. Any updates to advertising partners or privacy practices will be posted clearly on this page.
               </p>
             </div>
           )}
@@ -209,28 +250,35 @@ export function PolicyPageView({
               </div>
 
               <p>
-                <strong>Rajasthan Vacancy</strong> is an independent informational portal and is <strong>not affiliated with, endorsed by, or an official website of the Government of Rajasthan, RPSC, RSSB (RSMSSB), Rajasthan Police, or Rajasthan High Court</strong>.
+                <strong>Rajasthan Vacancy</strong> (rajasthanvacancy.online) is an independent informational portal and is <strong>not affiliated with, endorsed by, or an official website of the Government of Rajasthan, Government of India, RPSC, RSSB (RSMSSB), DTE, or any government department</strong>.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                1. Accuracy of Information
+                1. Accuracy &amp; Scope of Information
               </h2>
               <p>
-                All recruitment notifications, admit card dates, result summaries, answer keys, application fees, and syllabus outlines published on this website are compiled from public official employment newspapers and respective recruitment board portals for quick student reference. While we strive for complete accuracy, errors or last-minute board corrigendums may occur.
+                All news articles, government welfare schemes (सरकारी योजना), admission updates, and scholarship guides published on this website are compiled from public official circulars and government portals for quick reader reference. While our editorial desk strives for complete accuracy, official deadlines, eligibility rules, or orders may change without prior notice.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
                 2. Mandatory Official Verification
               </h2>
               <p>
-                Candidates are strictly advised to verify all dates, category-wise vacancies, age relaxation rules, and fee structures on the respective official government portals (such as <code>rpsc.rajasthan.gov.in</code>, <code>rssb.rajasthan.gov.in</code>, <code>sso.rajasthan.gov.in</code>, and <code>hcraj.nic.in</code>) before submitting any online application or fee.
+                Readers are strictly advised to verify all dates, eligibility conditions, required documents, and application fees on the respective official government portals (such as <code>rpsc.rajasthan.gov.in</code>, <code>rssb.rajasthan.gov.in</code>, <code>sso.rajasthan.gov.in</code>, <code>rajkisan.rajasthan.gov.in</code>, and <code>dte.rajasthan.gov.in</code>) before applying.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                3. External Links &amp; Third-Party Advertisements
+                3. Google AdSense &amp; Third-Party Advertisements
               </h2>
               <p>
-                Our portal includes outbound links to official government portals and may display Google AdSense advertisements. Rajasthan Vacancy has no control over the content, uptime, or privacy practices of external third-party websites.
+                This website displays advertisements served by Google AdSense and third-party ad networks. Advertisements are clearly labeled as &ldquo;Advertisement&rdquo; and are automated by Google; their appearance does not imply endorsement, recommendation, or verification by Rajasthan Vacancy.
+              </p>
+
+              <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
+                4. Fraud &amp; No-Fee Warning
+              </h2>
+              <p>
+                Rajasthan Vacancy never charges visitors money or asks for OTPs, bank details, or application fees to access articles or apply for schemes. Never pay any individual claiming to represent Rajasthan Vacancy or promising guaranteed selection or scheme approval.
               </p>
             </div>
           )}
@@ -245,28 +293,35 @@ export function PolicyPageView({
               </div>
 
               <p>
-                By accessing <strong>Rajasthan Vacancy</strong>, you agree to comply with and be bound by the following Terms and Conditions of use.
+                By accessing <strong>Rajasthan Vacancy</strong> (rajasthanvacancy.online), you agree to comply with and be bound by the following Terms and Conditions of use. If you do not agree with any part of these terms, please discontinue use of the site.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                1. Acceptable Use
+                1. Acceptable Use &amp; AdSense Invalid Traffic Policy
               </h2>
               <p>
-                You agree to use this portal strictly for lawful, personal, and educational career-reference purposes. You must not use automated bots, scrapers, or denial-of-service scripts against our portal or attempt to generate invalid clicks on any advertisement.
+                You agree to use this portal strictly for lawful, personal, and educational reference purposes. You must not use automated bots, scrapers, auto-refresh scripts, or denial-of-service tools against this portal. In strict compliance with Google AdSense policies, artificial clicks, incentivized clicking, or any attempt to generate invalid ad impressions or clicks is prohibited.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                2. Intellectual Property
+                2. Advertising &amp; Third-Party Links
               </h2>
               <p>
-                The editorial summaries, structured vacancy tables, layout design, and original guides on Rajasthan Vacancy are protected under applicable copyright laws. Official government PDFs and logos remain the property of their respective boards.
+                Our site may display Google AdSense advertisements and outbound links to official government websites. Interactions with advertisers or third-party portals are solely between you and those third parties.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                3. Limitation of Liability
+                3. Intellectual Property
               </h2>
               <p>
-                Rajasthan Vacancy shall not be held liable for any direct, indirect, or incidental loss arising from missed application deadlines, examination schedule changes, or technical outages on external recruitment portals.
+                The original editorial summaries, structured guides, translations, and layout design on Rajasthan Vacancy are protected under applicable copyright laws. Official government PDFs, orders, and logos remain the property of their respective authorities.
+              </p>
+
+              <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
+                4. Limitation of Liability &amp; Governing Law
+              </h2>
+              <p>
+                Rajasthan Vacancy shall not be held liable for any direct, indirect, or incidental loss arising from missed application deadlines, revised official rules, or technical outages on external portals. These terms are governed by the laws of India, with jurisdiction in Jaipur, Rajasthan. We reserve the right to update these Terms at any time.
               </p>
             </div>
           )}
@@ -281,24 +336,23 @@ export function PolicyPageView({
               </div>
 
               <p>
-                <strong>Rajasthan Vacancy</strong> is a dedicated career &amp; examination editorial portal built to help aspirants across all districts of Rajasthan stay updated on state and central government recruitments in a clear, fast-loading editorial blog format.
+                <strong>Rajasthan Vacancy</strong> (rajasthanvacancy.online) is an independent Hindi and English public-information portal helping students, farmers, and citizens across Rajasthan access clear, timely updates about news, government welfare schemes, and scholarships.
               </p>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
                 What We Publish
               </h2>
               <ul className="list-disc pl-5 space-y-1.5">
-                <li><strong>Latest Jobs:</strong> Detailed breakdowns for RPSC RAS, RSSB Patwari, VDO, Rajasthan Police Constable &amp; SI, High Court LDC, and Teachers.</li>
-                <li><strong>Admit Cards &amp; Exam Cities:</strong> Direct instructions and links for hall tickets across REET, Pashu Parichar, CET, and RRB Ajmer.</li>
-                <li><strong>Results &amp; Answer Keys:</strong> Official merit lists, cut-off scores, and objection windows.</li>
-                <li><strong>Syllabus &amp; Admissions:</strong> Updated 50-district GK patterns, BSTC, PTET, and state scholarship portals.</li>
+                <li><strong>Latest News:</strong> Timely Rajasthan education, exam guidelines, results, admissions (VMOU, ITI), and government order updates.</li>
+                <li><strong>सरकारी योजना (Sarkari Yojana):</strong> Step-by-step Hindi guides covering eligibility, subsidy/benefit amounts, required documents, and official application portals for schemes such as Yuva Sambal, Lado Protsahan, Palanhar, Kalibai Scooty, and Diggi/Pipeline Subsidy.</li>
+                <li><strong>छात्रवृत्ति (Scholarships):</strong> Detailed guides for Rajasthan Uttar Matric (SJED), CM Higher Education, NMMS, and Devnarayan Scooty &amp; Scholarship schemes.</li>
               </ul>
 
               <h2 className="font-display text-lg font-bold text-[#1C1917] pt-2">
-                Editorial Verification Standard
+                Editorial Standards &amp; Corrections Policy
               </h2>
               <p>
-                Every vacancy listing includes advertisement numbers, category-wise fee tables, exact age cutoffs, and direct links back to primary government notifications so students never fall prey to misleading rumors.
+                Every article is written in original, easy-to-understand language with key dates, eligibility tables, FAQs, and direct outbound links back to primary official government websites. If you spot any inaccuracy or updated official circular, write to <strong>support@rajasthanvacancy.online</strong> and our editorial desk will review and update the article promptly.
               </p>
             </div>
           )}
@@ -393,10 +447,10 @@ export function PolicyPageView({
                       onChange={(e) => setContactSubject(e.target.value)}
                       className="w-full h-10 px-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#1565C0]"
                     >
-                      <option>Vacancy Correction / Update</option>
-                      <option>Privacy / GDPR / Cookie Request</option>
+                      <option>News / Yojana / Scholarship Correction</option>
+                      <option>Privacy / Cookie / GDPR / DPDP Request</option>
                       <option>DMCA / Copyright Removal</option>
-                      <option>General Feedback</option>
+                      <option>Advertising / General Feedback</option>
                     </select>
                   </div>
 

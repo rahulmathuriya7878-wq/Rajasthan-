@@ -18,6 +18,9 @@ const TagResultsView = lazy(() =>
 const NotificationPrompt = lazy(() =>
   import('./components/NotificationPrompt').then((m) => ({ default: m.NotificationPrompt }))
 );
+const CookieConsentBar = lazy(() =>
+  import('./components/CookieConsentBar').then((m) => ({ default: m.CookieConsentBar }))
+);
 
 const NOTIFY_STORAGE_KEY = 'rajasthan_vacancy_notify_status_v1';
 
@@ -374,6 +377,10 @@ export default function App() {
           {notifyToast}
         </button>
       )}
+
+      <Suspense fallback={null}>
+        <CookieConsentBar onOpenPolicy={openPolicy} />
+      </Suspense>
     </div>
   );
 }

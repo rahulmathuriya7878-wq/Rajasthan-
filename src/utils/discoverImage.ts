@@ -189,6 +189,16 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     };
   }
 
+  if (vacancy.id === 'rajasthan-iti-6-month-admission-2027') {
+    return {
+      src: '/images/discover/rajasthan-iti-admission-2027.jpg',
+      alt: 'राजस्थान आईटीआई 6 माह कोर्स एडमिशन 2027 — औद्योगिक प्रशिक्षण संस्थान वर्कशॉप में प्रैक्टिकल सीखते विद्यार्थी',
+      caption: 'राजस्थान ITI 6 माह पाठ्यक्रम (Batch-II) एडमिशन 2027 — 8वीं, 10वीं व 12वीं पास अभ्यर्थियों के लिए मेरिट आधारित सीधा प्रवेश',
+      width: 768,
+      height: 432,
+    };
+  }
+
   if (vacancy.category === 'scholarship') {
     return {
       src: '/images/discover/uttar-matric-scholarship.jpg',

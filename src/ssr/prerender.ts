@@ -864,43 +864,51 @@ export async function prerenderDist(outDir: string): Promise<void> {
   // 3. Pre-render full-content policy pages (dist/<policyId>/index.html)
   const policySections: Record<PolicyPageId, string> = {
     'privacy-policy': `
-      <p>At <strong>Rajasthan Vacancy</strong>, accessible from https://rajasthanvacancy.online/, one of our main priorities is the privacy of our visitors. This Privacy Policy explains what information is collected and how we use it.</p>
-      <h2>1. Google DoubleClick DART Cookie &amp; AdSense</h2>
-      <p>Google is a third-party vendor on our site and uses DART cookies to serve ads based upon visits to this portal and other websites. Users may opt out of personalized advertising via Google Ads Settings or www.aboutads.info.</p>
-      <h2>2. Log Files &amp; Analytics</h2>
-      <p>Rajasthan Vacancy follows standard log file procedures recording browser type, ISP, timestamps, and referring/exit pages solely for trend analysis and portal performance optimization.</p>
-      <h2>3. GDPR &amp; CCPA Data Protection Rights</h2>
-      <p>Users have the right to request access, correction, or erasure of personal data under GDPR and CCPA. We never sell personal user data.</p>
-      <h2>4. Children&apos;s Information (COPPA Compliance)</h2>
-      <p>We do not knowingly collect Personal Identifiable Information from children under 13. Contact support@rajasthanvacancy.online for immediate removal requests.</p>`,
+      <p>At <strong>Rajasthan Vacancy</strong>, accessible from https://rajasthanvacancy.online/, one of our main priorities is the privacy of our visitors. This Privacy Policy explains what information is collected, how advertising cookies work, and your data protection rights.</p>
+      <h2>1. Google AdSense, Cookies &amp; Third-Party Advertising</h2>
+      <p>We use Google AdSense (Publisher ID: <code>pub-3176571184961509</code>, verified at <a href="https://rajasthanvacancy.online/ads.txt">rajasthanvacancy.online/ads.txt</a>) to display ads. Third-party vendors, including Google, use cookies, web beacons, and similar technologies to serve ads based on prior visits to this site or other websites.</p>
+      <ul>
+        <li>Learn how Google uses data: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses data when you use our partners&apos; sites or apps</a>.</li>
+        <li>Opt out of personalized ads via <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">Google Ads Settings</a>, <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer">www.aboutads.info</a>, or <a href="https://optout.networkadvertising.org/" rel="noopener noreferrer">NAI Opt-Out</a>.</li>
+      </ul>
+      <h2>2. Log Files, Analytics &amp; Local Storage</h2>
+      <p>Rajasthan Vacancy uses standard log files and analytics to monitor site speed and traffic trends. Browser local storage is used only to store your cookie/ad consent choice and alert preferences.</p>
+      <h2>3. GDPR, CCPA/CPRA &amp; India DPDP Act 2023 Rights</h2>
+      <p>Visitors have the right to request access, correction, or deletion of personal data and opt out of personalized advertising under GDPR, CCPA/CPRA, and India&apos;s DPDP Act 2023. We never sell personal user data.</p>
+      <h2>4. Third-Party Privacy Policies &amp; COPPA</h2>
+      <p>Our Privacy Policy does not apply to external government websites or advertisers. We do not knowingly collect Personal Identifiable Information from children under 13. Contact support@rajasthanvacancy.online for immediate removal requests.</p>`,
     disclaimer: `
-      <p><strong>Rajasthan Vacancy</strong> is an independent informational portal and is not affiliated with, endorsed by, or an official website of the Government of Rajasthan, RPSC, RSSB, Rajasthan Police, or Rajasthan High Court.</p>
-      <h2>1. Accuracy of Information</h2>
-      <p>All recruitment notifications, exam dates, admit card updates, results, and sarkari yojana details are compiled from official circulars and public employment portals for quick student reference.</p>
+      <p><strong>Rajasthan Vacancy</strong> (rajasthanvacancy.online) is an independent informational portal and is not affiliated with, endorsed by, or an official website of the Government of Rajasthan, Government of India, RPSC, RSSB, DTE, or any government department.</p>
+      <h2>1. Accuracy &amp; Scope of Information</h2>
+      <p>All news articles, government welfare schemes (सरकारी योजना), admission updates, and scholarship guides are compiled from official circulars and public government portals for quick reader reference.</p>
       <h2>2. Mandatory Official Verification</h2>
-      <p>Candidates are advised to verify dates, eligibility criteria, category reservations, and fees on official portals such as rpsc.rajasthan.gov.in, rssb.rajasthan.gov.in, and sso.rajasthan.gov.in before applying.</p>
-      <h2>3. External Links</h2>
-      <p>Our portal contains outbound links to official government websites for user convenience and transparency.</p>`,
+      <p>Verify all dates, eligibility rules, and fees on official portals such as rpsc.rajasthan.gov.in, rssb.rajasthan.gov.in, sso.rajasthan.gov.in, rajkisan.rajasthan.gov.in, and dte.rajasthan.gov.in before applying.</p>
+      <h2>3. Google AdSense &amp; Third-Party Advertisements</h2>
+      <p>Advertisements served by Google AdSense are clearly labeled and do not imply endorsement by Rajasthan Vacancy.</p>
+      <h2>4. Fraud &amp; No-Fee Warning</h2>
+      <p>Rajasthan Vacancy never charges readers fees or asks for OTPs or bank details.</p>`,
     terms: `
       <p>By accessing <strong>Rajasthan Vacancy</strong> (rajasthanvacancy.online), you agree to comply with these Terms &amp; Conditions.</p>
-      <h2>1. Acceptable Use</h2>
-      <p>Use this portal strictly for lawful, personal, and educational career-reference purposes without automated scraping or abusive traffic.</p>
-      <h2>2. Intellectual Property</h2>
+      <h2>1. Acceptable Use &amp; AdSense Invalid Traffic Policy</h2>
+      <p>Use this portal strictly for lawful, personal, and educational reference purposes without automated scraping or bots. Artificial clicks, incentivized clicking, or any invalid ad traffic is strictly prohibited under Google AdSense policies.</p>
+      <h2>2. Advertising &amp; Third-Party Links</h2>
+      <p>This website displays Google AdSense ads and links to official government portals. External interactions are solely between you and those third parties.</p>
+      <h2>3. Intellectual Property</h2>
       <p>Original editorial summaries, structured guides, and portal layouts belong to Rajasthan Vacancy. Official government circulars belong to their respective authorities.</p>
-      <h2>3. Limitation of Liability</h2>
-      <p>Rajasthan Vacancy is not liable for direct or incidental loss arising from external deadline revisions or official website downtime.</p>`,
+      <h2>4. Limitation of Liability &amp; Governing Law</h2>
+      <p>Rajasthan Vacancy is not liable for direct or incidental loss arising from revised official deadlines or external website downtime. Governed by the laws of India, Jaipur, Rajasthan jurisdiction.</p>`,
     'about-us': `
-      <p><strong>Rajasthan Vacancy</strong> is a dedicated education, recruitment news, sarkari yojana, and scholarship portal helping aspirants across Rajasthan access verified information in simple Hindi and English.</p>
+      <p><strong>Rajasthan Vacancy</strong> is an independent Hindi and English public-information portal helping students, farmers, and citizens across Rajasthan access clear, verified updates in simple language.</p>
       <h2>What We Publish</h2>
       <ul>
-        <li><strong>Latest News:</strong> Exam calendar updates, RSSB &amp; RPSC recruitment news, school holiday notices, and admission announcements.</li>
-        <li><strong>सरकारी योजना:</strong> Complete eligibility, benefits, required documents, and application steps for Rajasthan and Central Government welfare schemes.</li>
+        <li><strong>Latest News:</strong> Rajasthan education updates, exam guidelines, results, admissions (VMOU, ITI), and official government orders.</li>
+        <li><strong>सरकारी योजना:</strong> Complete eligibility, subsidy/benefit amounts, required documents, and official application steps for Rajasthan welfare schemes.</li>
         <li><strong>छात्रवृत्ति (Scholarships):</strong> Detailed guides for Uttar Matric SJED, CM Higher Education, NMMS, and Scooty scholarships.</li>
       </ul>
-      <h2>Editorial Verification Standard</h2>
-      <p>Every article cites official notifications, important dates, and verified government portal links.</p>`,
+      <h2>Editorial Standards &amp; Corrections Policy</h2>
+      <p>Every article cites official notifications, important dates, and verified government portal links. Report corrections to support@rajasthanvacancy.online.</p>`,
     'contact-us': `
-      <p>For notification corrections, DMCA requests, privacy inquiries, or editorial support regarding Rajasthan Vacancy, contact our desk below.</p>
+      <p>For article corrections, DMCA requests, privacy inquiries, or editorial support regarding Rajasthan Vacancy, contact our desk below.</p>
       <h2>Editorial &amp; Compliance Contact</h2>
       <ul>
         <li><strong>Email:</strong> support@rajasthanvacancy.online</li>
@@ -910,7 +918,7 @@ export async function prerenderDist(outDir: string): Promise<void> {
     dmca: `
       <p><strong>Rajasthan Vacancy</strong> respects intellectual property rights and complies with the Digital Millennium Copyright Act (DMCA) and Indian Copyright Act.</p>
       <h2>Public Notices vs. Original Editorial Content</h2>
-      <p>Official government circulars and recruitment notices are summarized strictly for public informational purposes with direct attribution to official government portals.</p>
+      <p>Official government circulars and public notices are summarized strictly for public informational purposes with direct attribution to official government portals.</p>
       <h2>Filing a Takedown Notice</h2>
       <p>Send valid copyright takedown requests with exact page URL and proof of ownership to <strong>support@rajasthanvacancy.online</strong>. Verified notices are processed within 48 hours.</p>`,
   };

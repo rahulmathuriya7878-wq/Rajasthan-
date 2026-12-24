@@ -52,26 +52,24 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/privacy-policy/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenPolicy('privacy-policy');
+                }}
+                className="text-[#1E3A8A] hover:text-[#9B1C1C] hover:underline font-medium cursor-pointer text-left"
+              >
+                Cookie &amp; Ad Preferences
+              </a>
+            </li>
           </ul>
         </div>
 
-        {/* Bottom Copyright & Official Disclaimer */}
-        <div className="text-center space-y-2 text-xs text-[#57534E]">
-          <p className="font-semibold text-[#1C1917]">
-            Official Website:{' '}
-            <a
-              href="https://rajasthanvacancy.online/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#1E3A8A] hover:underline"
-            >
-              https://rajasthanvacancy.online/
-            </a>
-          </p>
-          <p className="max-w-[900px] mx-auto leading-relaxed">
-            <strong>Disclaimer:</strong> Information published on Rajasthan Vacancy regarding exam forms, admit cards, results, answer keys, and syllabus is for immediate reference only. Candidates must verify final dates, fee schedules, and eligibility criteria on the respective official government websites before applying.
-          </p>
-          <p className="font-medium text-[#57534E] pt-1">
+        {/* Bottom Copyright */}
+        <div className="text-center text-xs text-[#57534E]">
+          <p className="font-medium text-[#57534E]">
             © 2026 Rajasthan Vacancy (rajasthanvacancy.online) · All Rights Reserved
           </p>
         </div>

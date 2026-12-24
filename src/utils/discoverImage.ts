@@ -199,6 +199,16 @@ export function getDiscoverImage(vacancy: VacancyRecord): DiscoverImageInfo {
     };
   }
 
+  if (vacancy.id === 'pm-surya-ghar-muft-bijli-yojana-rajasthan-2027') {
+    return {
+      src: '/images/discover/pm-surya-ghar-rajasthan-2027.jpg',
+      alt: 'पीएम सूर्यघर मुफ्त बिजली योजना राजस्थान 2027 — जयपुर में घर की छत पर लगे सोलर पैनल',
+      caption: 'पीएम सूर्यघर मुफ्त बिजली योजना 2027 — 4 जनवरी से आवेदन फिर शुरू, केंद्र से ₹78,000 व राजस्थान सरकार से ₹17,000 अतिरिक्त सब्सिडी',
+      width: 768,
+      height: 432,
+    };
+  }
+
   if (vacancy.category === 'scholarship') {
     return {
       src: '/images/discover/uttar-matric-scholarship.jpg',

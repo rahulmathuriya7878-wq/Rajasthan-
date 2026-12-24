@@ -6,12 +6,12 @@ import { getDiscoverImage } from './discoverImage';
 import { CATEGORY_BLOG_LABELS, getPostTimestampMs, isPostImageExpired } from './blog';
 
 const SITE_NAME = 'Rajasthan Vacancy';
-const DEFAULT_TITLE = 'Rajasthan Vacancy 2026 – Govt Jobs, Admit Card, Result';
+const DEFAULT_TITLE = 'Rajasthan Vacancy 2026 – Latest News, Sarkari Yojana & Scholarship';
 const DEFAULT_DESCRIPTION =
-  'Apply for Rajasthan Govt Jobs, RPSC, RSSB, Police, High Court, REET Admit Cards, Results, Answer Keys & Sarkari Yojana at Rajasthan Vacancy.';
+  'Independent informational portal covering Rajasthan Latest News, RPSC/RSSB exam updates, Sarkari Yojana guides, admissions, and scholarships with official links.';
 const DEFAULT_OG_IMAGE_PATH = '/images/discover/rajasthan-jobs.jpg';
 const DEFAULT_OG_IMAGE_ALT =
-  'Rajasthan Vacancy 2026 – Govt Jobs, Admit Card, Result & Sarkari Yojana';
+  'Rajasthan Vacancy 2026 – Latest News, Sarkari Yojana & Scholarship';
 
 const CATEGORY_SEO: Record<VacancyCategory, { title: string; description: string }> = {
   jobs: {

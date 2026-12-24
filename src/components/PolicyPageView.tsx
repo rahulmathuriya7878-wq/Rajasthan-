@@ -27,7 +27,7 @@ export function PolicyPageView({
 
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
-  const [contactSubject, setContactSubject] = useState('Vacancy Correction / Update');
+  const [contactSubject, setContactSubject] = useState('News / Yojana / Scholarship Correction');
   const [contactMessage, setContactMessage] = useState('');
   const [contactSubmitted, setContactSubmitted] = useState(false);
 
@@ -43,6 +43,15 @@ export function PolicyPageView({
   const handleContactSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) return;
+    const subject = `[Rajasthan Vacancy] ${contactSubject}`;
+    const body = `Name: ${contactName.trim()}\nEmail: ${contactEmail.trim()}\nInquiry Type: ${contactSubject}\n\nMessage:\n${contactMessage.trim()}`;
+    const mailtoUrl = `mailto:support@rajasthanvacancy.online?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const link = document.createElement('a');
+    link.href = mailtoUrl;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
     setContactSubmitted(true);
     setContactName('');
     setContactEmail('');
@@ -375,7 +384,12 @@ export function PolicyPageView({
                   <Mail className="w-4 h-4 text-[#1565C0] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-[#1C1917]">Editorial &amp; Compliance Email</p>
-                    <p className="text-[#57534E]">support@rajasthanvacancy.online</p>
+                    <a
+                      href="mailto:support@rajasthanvacancy.online"
+                      className="text-[#1E3A5F] hover:underline font-medium"
+                    >
+                      support@rajasthanvacancy.online
+                    </a>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
@@ -391,9 +405,13 @@ export function PolicyPageView({
                 <div className="p-4 bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#14532D] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-[#14532D]">Message Recorded</p>
+                    <p className="font-semibold text-[#14532D]">Email Draft Ready</p>
                     <p className="text-xs sm:text-sm text-[#166534] mt-0.5">
-                      Thank you for contacting Rajasthan Vacancy. Our editorial desk reviews correction and compliance requests within 24–48 business hours.
+                      Your email app should open with your message addressed to{' '}
+                      <a href="mailto:support@rajasthanvacancy.online" className="font-semibold underline">
+                        support@rajasthanvacancy.online
+                      </a>
+                      . If it did not open automatically, please email us directly. We review requests within 24–48 business hours.
                     </p>
                     <button
                       type="button"

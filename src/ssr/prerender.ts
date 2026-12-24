@@ -16,9 +16,9 @@ import {
 
 const DEFAULT_ORIGIN = 'https://rajasthanvacancy.online';
 const SITE_NAME = 'Rajasthan Vacancy';
-const DEFAULT_TITLE = 'Rajasthan Vacancy 2026 – Govt Jobs, Admit Card, Result';
+const DEFAULT_TITLE = 'Rajasthan Vacancy 2026 – Latest News, Sarkari Yojana & Scholarship';
 const DEFAULT_DESCRIPTION =
-  'Apply for Rajasthan Govt Jobs, RPSC, RSSB, Police, High Court, REET Admit Cards, Results, Answer Keys & Sarkari Yojana at Rajasthan Vacancy.';
+  'Independent informational portal covering Rajasthan Latest News, RPSC/RSSB exam updates, Sarkari Yojana guides, admissions, and scholarships with official links.';
 const DEFAULT_OG_IMAGE_PATH = '/images/discover/rajasthan-jobs.jpg';
 
 const CATEGORY_SEO: Record<VacancyCategory, { title: string; description: string; heading: string }> = {
@@ -98,26 +98,26 @@ const POLICY_SEO: Record<PolicyPageId, { title: string; description: string; hea
   terms: {
     title: 'Terms & Conditions | Rajasthan Vacancy',
     description:
-      'Terms and conditions governing the use of Rajasthan Vacancy recruitment notifications and portal tools.',
+      'Terms and conditions governing the use of Rajasthan Vacancy news, sarkari yojana, and scholarship guides.',
     heading: 'Terms & Conditions',
     summary:
-      'By accessing Rajasthan Vacancy, you agree to use recruitment notifications, admit card links, and educational guides for lawful informational purposes only.',
+      'By accessing Rajasthan Vacancy, you agree to use published news, sarkari yojana guides, scholarship updates, and official links for lawful informational purposes only.',
   },
   'about-us': {
     title: 'About Us | Rajasthan Vacancy',
     description:
-      'About Rajasthan Vacancy — an independent portal delivering fast RPSC, RSSB, Police, and REET recruitment updates.',
+      'About Rajasthan Vacancy — an independent informational portal covering Rajasthan latest news, sarkari yojana, admissions, and scholarships.',
     heading: 'About Us',
     summary:
-      'Rajasthan Vacancy delivers timely, verified recruitment notifications, exam city slips, admit cards, results, answer keys, syllabi, and state yojana guides.',
+      'Rajasthan Vacancy delivers timely, easy-to-read updates on Rajasthan news, government welfare schemes (सरकारी योजना), admissions, and scholarships with official source links.',
   },
   'contact-us': {
     title: 'Contact Us | Rajasthan Vacancy',
     description:
-      'Contact Rajasthan Vacancy for recruitment notification corrections, support, and portal inquiries.',
+      'Contact Rajasthan Vacancy for article corrections, privacy requests, DMCA notices, and portal inquiries.',
     heading: 'Contact Us',
     summary:
-      'Reach the Rajasthan Vacancy editorial team at support@rajasthanvacancy.online for notification updates, corrections, or portal inquiries.',
+      'Reach the Rajasthan Vacancy editorial team at support@rajasthanvacancy.online for corrections, privacy requests, or portal inquiries.',
   },
   dmca: {
     title: 'DMCA & Copyright Policy | Rajasthan Vacancy',

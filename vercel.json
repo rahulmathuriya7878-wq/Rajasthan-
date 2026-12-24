@@ -7,6 +7,10 @@
         {
           "key": "X-Robots-Tag",
           "value": "index, follow, max-image-preview:large"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
         }
       ]
     },

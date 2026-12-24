@@ -56,30 +56,6 @@ function readInitialRoute(): ActiveRoute {
       return { kind: 'policy', pageId: pathname as PolicyPageId };
     }
   }
-
-  const params = new URLSearchParams(window.location.search);
-  const queryVacancy = params.get('vacancy')?.trim().toLowerCase();
-  if (queryVacancy && ACTIVE_POSTS.some((v) => v.id === queryVacancy)) {
-    return { kind: 'vacancy', id: queryVacancy };
-  }
-  const queryPage = params.get('page')?.trim().toLowerCase() as PolicyPageId | undefined;
-  if (queryPage && POLICY_NAV_ITEMS.some((p) => p.id === queryPage)) {
-    return { kind: 'policy', pageId: queryPage };
-  }
-
-  const hash = window.location.hash;
-  if (hash.startsWith('#vacancy=')) {
-    const id = hash.slice('#vacancy='.length).trim().toLowerCase();
-    if (ACTIVE_POSTS.some((v) => v.id === id)) {
-      return { kind: 'vacancy', id };
-    }
-  }
-  if (hash.startsWith('#page=')) {
-    const pageId = hash.slice('#page='.length).trim().toLowerCase() as PolicyPageId;
-    if (POLICY_NAV_ITEMS.some((p) => p.id === pageId)) {
-      return { kind: 'policy', pageId };
-    }
-  }
   return { kind: 'home' };
 }
 

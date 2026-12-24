@@ -104,6 +104,7 @@ function escapeAttr(val) {
 function setCanonicalHeader(headers, canonicalUrl, isMirrorHost) {
   if (!isMirrorHost) {
     headers.set('Link', `<${canonicalUrl}>; rel="canonical"`);
+    headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }
 }
 
@@ -234,6 +235,9 @@ export default {
           'X-Robots-Tag': isMirrorHost ? 'noindex, nofollow' : 'all',
           'Cache-Control': 'public, max-age=3600',
           'Access-Control-Allow-Origin': '*',
+          ...(isMirrorHost
+            ? {}
+            : { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' }),
         },
       });
     }

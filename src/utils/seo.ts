@@ -254,7 +254,7 @@ export function applyHomeSeo(
   const canonicalUrl =
     trimmedTag || isVibhagView || normalizedSection === 'all'
       ? homeUrl
-      : `${origin}/?category=${encodeURIComponent(normalizedSection)}`;
+      : `${origin}/${encodeURIComponent(normalizedSection)}/`;
 
   const meta = trimmedTag
     ? {
@@ -379,7 +379,7 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
   const datePublishedIso = toIsoDateTimeIst(vacancy.postDate);
   const validThrough = toIsoDate(vacancy.lastDate);
   const categoryName = CATEGORY_BLOG_LABELS[vacancy.category] || 'Updates';
-  const categoryUrl = `${origin}/?category=${encodeURIComponent(vacancy.category)}`;
+  const categoryUrl = `${origin}/${encodeURIComponent(vacancy.category)}/`;
   const isHindi =
     vacancy.category === 'yojana' ||
     vacancy.category === 'news' ||

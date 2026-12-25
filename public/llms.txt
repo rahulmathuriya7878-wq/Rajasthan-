@@ -4,9 +4,9 @@
 
 ## Main Sections
 - [Home](https://rajasthanvacancy.online/): Latest updates across News, Sarkari Yojana, and Scholarships.
-- [Latest News](https://rajasthanvacancy.online/?category=news): Recruitment updates, exam guidelines, results, and Rajasthan government orders.
-- [सरकारी योजना (Sarkari Yojana)](https://rajasthanvacancy.online/?category=yojana): Detailed Hindi guides for Rajasthan government welfare and farmer subsidy schemes.
-- [छात्रवृत्ति (Scholarships)](https://rajasthanvacancy.online/?category=scholarship): Eligibility, amounts, and SSO/NSP application guides for school and college students.
+- [Latest News](https://rajasthanvacancy.online/news/): Recruitment updates, exam guidelines, results, and Rajasthan government orders.
+- [सरकारी योजना (Sarkari Yojana)](https://rajasthanvacancy.online/yojana/): Detailed Hindi guides for Rajasthan government welfare and farmer subsidy schemes.
+- [छात्रवृत्ति (Scholarships)](https://rajasthanvacancy.online/scholarship/): Eligibility, amounts, and SSO/NSP application guides for school and college students.
 
 ## Feeds & Sitemaps
 - [Sitemap Index](https://rajasthanvacancy.online/sitemap_index.xml)

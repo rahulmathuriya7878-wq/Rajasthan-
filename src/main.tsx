@@ -18,15 +18,15 @@ function normalizeLegacyUrl() {
   }
 
   const category = params.get('category')?.trim().toLowerCase();
-  if (category === 'latest-update') {
-    window.history.replaceState(null, '', '/?category=news');
+  if (category === 'latest-update' || category === 'news') {
+    window.history.replaceState(null, '', '/news/');
     return;
   }
-  if (
-    category === 'all' ||
-    (category && !['news', 'yojana', 'scholarship'].includes(category)) ||
-    (params.has('category') && !category)
-  ) {
+  if (category === 'yojana' || category === 'scholarship') {
+    window.history.replaceState(null, '', `/${category}/`);
+    return;
+  }
+  if (params.has('category')) {
     window.history.replaceState(null, '', '/');
     return;
   }

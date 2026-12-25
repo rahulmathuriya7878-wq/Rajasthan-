@@ -247,9 +247,9 @@ function renderSiteHeaderHtml(): string {
 <nav aria-label="Main Navigation" style="background:#000;color:#fff;">
   <div style="width:100%;box-sizing:border-box;padding:10px;display:flex;flex-wrap:wrap;gap:16px;font-size:14px;">
     <a href="/" style="color:#fff;text-decoration:none;font-weight:600;">Home</a>
-    <a href="/?category=news" style="color:#fff;text-decoration:none;">Latest News</a>
-    <a href="/?category=yojana" style="color:#fff;text-decoration:none;">सरकारी योजना</a>
-    <a href="/?category=scholarship" style="color:#fff;text-decoration:none;">छात्रवृत्ति</a>
+    <a href="/news/" style="color:#fff;text-decoration:none;">Latest News</a>
+    <a href="/yojana/" style="color:#fff;text-decoration:none;">सरकारी योजना</a>
+    <a href="/scholarship/" style="color:#fff;text-decoration:none;">छात्रवृत्ति</a>
   </div>
 </nav>`;
 }
@@ -371,7 +371,7 @@ function renderHomeBodyHtml(
 
   const sectionCols = includeSections
     ? `<section style="margin-top:18px;border:1px solid #CBD5E1;border-radius:12px;padding:14px;background:#fff;">
-        <h2><a href="/?category=news" style="color:#1E3A5F;text-decoration:none;">Latest News</a></h2>
+        <h2><a href="/news/" style="color:#1E3A5F;text-decoration:none;">Latest News</a></h2>
         <ul style="list-style:none;padding:0;margin:8px 0;">${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'news'))
           .slice(0, 10)
           .map(
@@ -381,7 +381,7 @@ function renderHomeBodyHtml(
           .join('')}</ul>
       </section>
       <section style="margin-top:18px;border:1px solid #CBD5E1;border-radius:12px;padding:14px;background:#fff;">
-        <h2><a href="/?category=yojana" style="color:#14532D;text-decoration:none;">सरकारी योजना</a></h2>
+        <h2><a href="/yojana/" style="color:#14532D;text-decoration:none;">सरकारी योजना</a></h2>
         <ul style="list-style:none;padding:0;margin:8px 0;">${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'yojana'))
           .slice(0, 10)
           .map(
@@ -391,7 +391,7 @@ function renderHomeBodyHtml(
           .join('')}</ul>
       </section>
       <section style="margin-top:18px;border:1px solid #CBD5E1;border-radius:12px;padding:14px;background:#fff;">
-        <h2><a href="/?category=scholarship" style="color:#9A3412;text-decoration:none;">छात्रवृत्ति</a></h2>
+        <h2><a href="/scholarship/" style="color:#9A3412;text-decoration:none;">छात्रवृत्ति</a></h2>
         <ul style="list-style:none;padding:0;margin:8px 0;">${sortPostsByDateDesc(VACANCIES.filter((v) => v.category === 'scholarship'))
           .slice(0, 10)
           .map(
@@ -402,9 +402,9 @@ function renderHomeBodyHtml(
       </section>`
     : `<nav aria-label="Category Switcher" style="margin:12px 0;display:flex;gap:12px;flex-wrap:wrap;">
         <a href="/" style="color:#0B63CE;">Home</a>
-        <a href="/?category=news" style="color:#0B63CE;">Latest News</a>
-        <a href="/?category=yojana" style="color:#0B63CE;">सरकारी योजना</a>
-        <a href="/?category=scholarship" style="color:#0B63CE;">छात्रवृत्ति</a>
+        <a href="/news/" style="color:#0B63CE;">Latest News</a>
+        <a href="/yojana/" style="color:#0B63CE;">सरकारी योजना</a>
+        <a href="/scholarship/" style="color:#0B63CE;">छात्रवृत्ति</a>
       </nav>
       <section style="margin-top:16px;">${categoryCards}</section>`;
 
@@ -775,7 +775,7 @@ export async function prerenderDist(outDir: string): Promise<void> {
     );
     const related = [...sameCategory.slice(0, 4), ...crossCategory.slice(0, 3)];
     const categoryName = CATEGORY_BLOG_LABELS[vacancy.category] || 'Updates';
-    const categoryUrl = `${DEFAULT_ORIGIN}/?category=${encodeURIComponent(vacancy.category)}`;
+    const categoryUrl = `${DEFAULT_ORIGIN}/${encodeURIComponent(vacancy.category)}/`;
 
     const primaryEntity =
       vacancy.category === 'jobs'
@@ -962,14 +962,12 @@ ${renderSiteFooterHtml()}`;
     await fs.writeFile(path.join(pDir, 'index.html'), pHtml, 'utf8');
   }
 
-  // 4. Pre-render active category pages into dist/_ssr/category-<cat>.html
-  const ssrDir = path.join(outDir, '_ssr');
-  await fs.mkdir(ssrDir, { recursive: true });
+  // 4. Pre-render active category pages into clean routes dist/<cat>/index.html
   const activeCategories: VacancyCategory[] = ['news', 'yojana', 'scholarship'];
   for (const cat of activeCategories) {
     const meta = CATEGORY_SEO[cat];
     const catItems = VACANCIES.filter((v) => v.category === cat);
-    const canonicalUrl = `${DEFAULT_ORIGIN}/?category=${encodeURIComponent(cat)}`;
+    const canonicalUrl = `${DEFAULT_ORIGIN}/${encodeURIComponent(cat)}/`;
     const catHtml = buildHeadReplacedHtml(templateHtml, {
       lang: 'hi',
       title: meta.title,
@@ -990,7 +988,9 @@ ${renderSiteFooterHtml()}`;
       },
       bodyHtml: renderHomeBodyHtml(meta.heading, meta.description, catItems, false),
     });
-    await fs.writeFile(path.join(ssrDir, `category-${cat}.html`), catHtml, 'utf8');
+    const catDir = path.join(outDir, cat);
+    await fs.mkdir(catDir, { recursive: true });
+    await fs.writeFile(path.join(catDir, 'index.html'), catHtml, 'utf8');
   }
 
   // 5. Write true 404 and 410 Gone pages (dist/404.html, dist/410.html) with noindex
@@ -1113,7 +1113,7 @@ ${newsItems
 ${canonicalCategories
   .map(
     (cat) => `  <url>
-    <loc>${DEFAULT_ORIGIN}/?category=${escapeXml(cat)}</loc>
+    <loc>${DEFAULT_ORIGIN}/${escapeXml(cat)}/</loc>
     <lastmod>${latestDateTimeUtc}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

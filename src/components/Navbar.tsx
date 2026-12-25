@@ -193,7 +193,7 @@ export function Navbar({
                   return (
                     <a
                       key={item.id}
-                      href={item.id === 'all' ? '/' : `/?category=${encodeURIComponent(item.id)}`}
+                      href={item.id === 'all' ? '/' : `/${encodeURIComponent(item.id)}/`}
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavClick(item.id);

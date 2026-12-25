@@ -89,7 +89,6 @@ async function render404(env, url) {
 const INDEXNOW_KEY_PATH = '/8f4c2a9e7b1d4f60a3c5e9b2d7f148a0.txt';
 
 const ALLOWED_ROOT_QUERY_KEYS = new Set([
-  'category',
   ...TRACKING_PARAMS,
 ]);
 
@@ -150,6 +149,20 @@ export default {
     }
 
     const queryKeys = Array.from(url.searchParams.keys());
+    // Redirect legacy /?category=news|yojana|scholarship -> clean /<category>/ via HTTP 301
+    if (isReadMethod && url.pathname === '/' && url.searchParams.has('category')) {
+      const catParam = url.searchParams.get('category')?.trim().toLowerCase() || '';
+      const mappedCat = catParam === 'latest-update' ? 'news' : catParam;
+      const onlyCategoryAndTracking = queryKeys.every((rawKey) => {
+        const key = rawKey.toLowerCase();
+        return key === 'category' || TRACKING_PARAMS.includes(key);
+      });
+      if (onlyCategoryAndTracking && VALID_CANONICAL_CATEGORIES.has(mappedCat)) {
+        return Response.redirect(`${DEFAULT_ORIGIN}/${mappedCat}/`, 301);
+      }
+      return render410(env, url);
+    }
+
     const hasHardRemovedQuery = queryKeys.some((rawKey) => {
       const key = rawKey.toLowerCase();
       if (url.pathname === '/') {
@@ -159,13 +172,6 @@ export default {
     });
     if (hasHardRemovedQuery) {
       return render410(env, url);
-    }
-
-    if (url.pathname === '/' && url.searchParams.has('category')) {
-      const catParam = url.searchParams.get('category')?.trim().toLowerCase();
-      if (!catParam || !VALID_CANONICAL_CATEGORIES.has(catParam)) {
-        return render410(env, url);
-      }
     }
 
     // 2. Canonicalize www. and http:// -> https://rajasthanvacancy.online with HTTP 301
@@ -273,29 +279,8 @@ export default {
       ? 'no-cache'
       : 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400';
 
-    // 6. Homepage & canonical category handling (any other query rejected as 410)
+    // 6. Homepage handling (any remaining query rejected as 410)
     if (url.pathname === '/') {
-      const category = url.searchParams.get('category')?.trim().toLowerCase();
-      const hasOnlyCategoryParam =
-        Boolean(category) &&
-        Array.from(url.searchParams.keys()).every((k) => k === 'category');
-
-      if (category && VALID_CANONICAL_CATEGORIES.has(category) && hasOnlyCategoryParam) {
-        const catRes = await fetchAsset(env, url.origin, `/_ssr/category-${category}.html`);
-        if (catRes.ok) {
-          const canonicalUrl = `${DEFAULT_ORIGIN}/?category=${encodeURIComponent(category)}`;
-          const headers = new Headers(catRes.headers);
-          headers.set('Content-Type', 'text/html; charset=utf-8');
-          headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large');
-          headers.set('Cache-Control', htmlCacheControl);
-          headers.set('X-Content-Type-Options', 'nosniff');
-          headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-          setCanonicalHeader(headers, canonicalUrl, isMirrorHost);
-          const html = applyHostRobots(await catRes.text(), headers, isMirrorHost);
-          return new Response(html, { status: 200, headers });
-        }
-      }
-
       if (Array.from(url.searchParams.keys()).length > 0) {
         return render410(env, url);
       }

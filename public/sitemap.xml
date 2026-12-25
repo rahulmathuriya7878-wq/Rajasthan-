@@ -7,19 +7,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rajasthanvacancy.online/?category=news</loc>
+    <loc>https://rajasthanvacancy.online/news/</loc>
     <lastmod>2026-12-24T13:00:00Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajasthanvacancy.online/?category=yojana</loc>
+    <loc>https://rajasthanvacancy.online/yojana/</loc>
     <lastmod>2026-12-24T13:00:00Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajasthanvacancy.online/?category=scholarship</loc>
+    <loc>https://rajasthanvacancy.online/scholarship/</loc>
     <lastmod>2026-12-24T13:00:00Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

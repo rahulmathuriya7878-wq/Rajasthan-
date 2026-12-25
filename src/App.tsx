@@ -61,11 +61,10 @@ function readInitialRoute(): ActiveRoute {
 
 function readInitialSection(): NavSectionId {
   if (typeof window === 'undefined') return 'all';
-  const params = new URLSearchParams(window.location.search);
-  const cat = params.get('category');
-  if (cat === 'yojana') return 'yojana';
-  if (cat === 'news') return 'news';
-  if (cat === 'scholarship') return 'scholarship';
+  const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (pathname === 'yojana') return 'yojana';
+  if (pathname === 'news') return 'news';
+  if (pathname === 'scholarship') return 'scholarship';
   return 'all';
 }
 
@@ -217,7 +216,7 @@ export default function App() {
     setRoute({ kind: 'home' });
     setActiveSection(normalized);
     setActiveTag(null);
-    const nextUrl = normalized === 'all' ? '/' : `/?category=${encodeURIComponent(normalized)}`;
+    const nextUrl = normalized === 'all' ? '/' : `/${encodeURIComponent(normalized)}/`;
     window.history.pushState(null, '', nextUrl);
     window.scrollTo(0, 0);
   };
